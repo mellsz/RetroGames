@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { obterErrosDosCampos, obterMensagemErro } from '../api/erros'
+import { registrarAtividadeAdministrativa } from '../lib/atividadeAdministrativa'
 import { generoApi } from '../api/servicos'
 import iconeAdicionar from '../assets/admin-icons/add-outline.svg'
 import iconeCasa from '../assets/admin-icons/home-outline.svg'
@@ -75,9 +76,11 @@ export function AdminGeneros() {
     try {
       if (idEdicao) {
         await generoApi.alterar(idEdicao, { nome })
+        registrarAtividadeAdministrativa({ tipo: 'genero', titulo: 'Gênero atualizado', detalhe: nome })
         setSucesso('Gênero atualizado com sucesso.')
       } else {
         await generoApi.inserir({ nome })
+        registrarAtividadeAdministrativa({ tipo: 'genero', titulo: 'Novo gênero cadastrado', detalhe: nome })
         setSucesso('Gênero cadastrado com sucesso.')
       }
       cancelarEdicao()
@@ -106,6 +109,7 @@ export function AdminGeneros() {
     setSucesso('')
     try {
       await generoApi.excluir(genero.id)
+      registrarAtividadeAdministrativa({ tipo: 'genero', titulo: 'Gênero excluído', detalhe: genero.nome })
       setSucesso('Gênero excluído com sucesso.')
       await carregar()
     } catch (error) {

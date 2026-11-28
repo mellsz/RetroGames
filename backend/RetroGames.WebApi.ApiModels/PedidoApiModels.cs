@@ -32,6 +32,7 @@ public sealed class PedidoResponseApiModel
     public decimal Total { get; set; }
     public int IdUsuario { get; set; }
     public string NomeCliente { get; set; } = string.Empty;
+    public string EmailCliente { get; set; } = string.Empty;
     public int IdSituacao { get; set; }
     public string Situacao { get; set; } = string.Empty;
     public List<ItemPedidoResponseApiModel> Itens { get; set; } = [];

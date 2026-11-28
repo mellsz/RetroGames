@@ -7,6 +7,7 @@ import iconeCubo from '../assets/admin-icons/cube-outline.svg'
 import iconeEnergia from '../assets/admin-icons/power-outline.svg'
 import iconePincel from '../assets/admin-icons/pencil-outline.svg'
 import { jogoApi, plataformaApi } from '../api/servicos'
+import { EVENTO_ATIVIDADE_ADMINISTRATIVA, formatarTempoAtividade, listarAtividadesAdministrativas } from '../lib/atividadeAdministrativa'
 
 const gestoesPrincipais = [
   { nome: 'Jogos', descricao: 'Consulte, cadastre, edite ou desative jogos do catálogo.', destino: '/admin/jogos', acao: 'Gerenciar jogos', iconeClasse: 'rg-admin-dashboard-pixel-icone--classicos', classe: 'rg-admin-dashboard-card--jogos' },
@@ -15,6 +16,7 @@ const gestoesPrincipais = [
 
 export function AdminInicio() {
   const [resumo, setResumo] = useState({ totalJogos: '—', plataformas: '—', semEstoque: '—', inativos: '—' })
+  const [atividades, setAtividades] = useState(() => listarAtividadesAdministrativas())
 
   useEffect(() => {
     let ativo = true
@@ -40,6 +42,19 @@ export function AdminInicio() {
 
     carregarResumo()
     return () => { ativo = false }
+  }, [])
+
+  useEffect(() => {
+    function atualizarAtividades() {
+      setAtividades(listarAtividadesAdministrativas())
+    }
+
+    window.addEventListener(EVENTO_ATIVIDADE_ADMINISTRATIVA, atualizarAtividades)
+    window.addEventListener('storage', atualizarAtividades)
+    return () => {
+      window.removeEventListener(EVENTO_ATIVIDADE_ADMINISTRATIVA, atualizarAtividades)
+      window.removeEventListener('storage', atualizarAtividades)
+    }
   }, [])
 
   const indicadores = [
@@ -101,11 +116,19 @@ export function AdminInicio() {
             <h2 id="atividade-titulo"><span className="rg-admin-dashboard-atividade-relogio" aria-hidden="true" />Atividade recente</h2>
             <span>Visão geral</span>
           </div>
-          <div className="rg-admin-dashboard-atividade-vazia">
+          {atividades.length === 0 ? <div className="rg-admin-dashboard-atividade-vazia">
             <span className="rg-admin-dashboard-atividade-ponto" aria-hidden="true" />
             <strong>Seu painel está pronto</strong>
             <p>As alterações feitas nas gestões aparecerão aqui.</p>
-          </div>
+          </div> : <div className="rg-admin-dashboard-atividade-itens">
+            {atividades.map((atividade) => {
+              const icone = { jogo: iconeControle, plataforma: iconeCamadas, genero: iconeCubo, pedido: iconeEnergia }[atividade.tipo] ?? iconePincel
+              return <div className={`rg-admin-dashboard-atividade-item rg-admin-dashboard-atividade-item--${atividade.tipo}`} key={atividade.id}>
+                <span className="rg-admin-dashboard-atividade-item-icone"><img src={icone} alt="" aria-hidden="true" /></span>
+                <div><strong>{atividade.titulo}</strong><p>{atividade.detalhe} · {formatarTempoAtividade(atividade.criadoEm)}</p></div>
+              </div>
+            })}
+          </div>}
           <div className="rg-admin-dashboard-atividade-links">
             <Link to="/admin/generos"><span className="rg-admin-dashboard-atividade-icone"><img src={iconePincel} alt="" aria-hidden="true" /></span><span>Abrir gestão de gêneros</span><span aria-hidden="true">→</span></Link>
             <Link to="/admin/pedidos"><span className="rg-admin-dashboard-atividade-icone rg-admin-dashboard-atividade-icone--pedidos"><img src={iconeCamadas} alt="" aria-hidden="true" /></span><span>Abrir gestão de pedidos</span><span aria-hidden="true">→</span></Link>

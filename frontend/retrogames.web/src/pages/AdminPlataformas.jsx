@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { obterErrosDosCampos, obterMensagemErro } from '../api/erros'
+import { registrarAtividadeAdministrativa } from '../lib/atividadeAdministrativa'
 import { jogoApi, plataformaApi } from '../api/servicos'
 import iconeAdicionar from '../assets/admin-icons/add-outline.svg'
 import iconeCasa from '../assets/admin-icons/home-outline.svg'
@@ -96,9 +97,11 @@ export function AdminPlataformas() {
     try {
       if (idEdicao) {
         await plataformaApi.alterar(idEdicao, dados)
+        registrarAtividadeAdministrativa({ tipo: 'plataforma', titulo: 'Plataforma atualizada', detalhe: formulario.nome })
         setSucesso('Plataforma atualizada com sucesso.')
       } else {
         await plataformaApi.inserir(dados)
+        registrarAtividadeAdministrativa({ tipo: 'plataforma', titulo: 'Nova plataforma cadastrada', detalhe: formulario.nome })
         setSucesso('Plataforma cadastrada com sucesso.')
       }
       cancelarEdicao()
@@ -127,6 +130,7 @@ export function AdminPlataformas() {
     setSucesso('')
     try {
       await plataformaApi.excluir(plataforma.id)
+      registrarAtividadeAdministrativa({ tipo: 'plataforma', titulo: 'Plataforma excluída', detalhe: plataforma.nome })
       setSucesso('Plataforma excluída com sucesso.')
       await carregar()
     } catch (error) {

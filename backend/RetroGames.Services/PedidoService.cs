@@ -156,14 +156,20 @@ public sealed class PedidoService(IRepositorySet repositorios, IUsuarioAtualServ
         foreach (var idJogo in itens.Select(item => item.IdJogo).Distinct())
             nomes[idJogo] = (await repositorios.Jogo.BuscarPorIdAsync(idJogo))?.Nome ?? "Jogo indisponível";
         var clientes = new Dictionary<int, string>();
+        var emailsClientes = new Dictionary<int, string>();
         foreach (var idUsuario in pedidos.Select(pedido => pedido.IdUsuario).Distinct())
-            clientes[idUsuario] = (await repositorios.Usuario.BuscarPorIdAsync(idUsuario))?.Nome ?? "Cliente indisponível";
+        {
+            var cliente = await repositorios.Usuario.BuscarPorIdAsync(idUsuario);
+            clientes[idUsuario] = cliente?.Nome ?? "Cliente indisponível";
+            emailsClientes[idUsuario] = cliente?.Email ?? "";
+        }
 
         return pedidos.Select(pedido => new PedidoDetalhe(
             pedido,
             situacoes.FirstOrDefault(situacao => situacao.Id == pedido.IdSituacao)?.Descricao ?? "Desconhecida",
             itens.Where(item => item.IdPedido == pedido.Id)
                 .Select(item => new ItemPedidoDetalhe(item, nomes[item.IdJogo])).ToList(),
-            clientes[pedido.IdUsuario])).ToList();
+            clientes[pedido.IdUsuario],
+            emailsClientes[pedido.IdUsuario])).ToList();
     }
 }

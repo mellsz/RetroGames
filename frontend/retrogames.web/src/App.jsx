@@ -9,6 +9,7 @@ import { AdminJogos, FormularioJogo } from './pages/AdminJogos'
 import { AdminPlataformas } from './pages/AdminPlataformas'
 import { AdminGeneros } from './pages/AdminGeneros'
 import { AdminPedidos } from './pages/AdminPedidos'
+import { AdminPedidoDetalhe } from './pages/AdminPedidoDetalhe'
 import { Carrinho, FinalizarPedido } from './pages/Carrinho'
 import { MeusPedidos } from './pages/MeusPedidos'
 import { Autenticacao } from './pages/Autenticacao'
@@ -62,6 +63,7 @@ function App() {
             <Route path="/admin/plataformas" element={<AdminPlataformas />} />
             <Route path="/admin/generos" element={<AdminGeneros />} />
             <Route path="/admin/pedidos" element={<AdminPedidos />} />
+            <Route path="/admin/pedidos/:id" element={<AdminPedidoDetalhe />} />
           </Route>
           <Route path="*" element={<NaoEncontrada />} />
         </Route>

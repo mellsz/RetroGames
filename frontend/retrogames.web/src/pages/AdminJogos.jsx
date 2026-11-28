@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { obterErrosDosCampos, obterMensagemErro } from '../api/erros'
 import { condicaoJogoApi, generoApi, jogoApi, plataformaApi } from '../api/servicos'
 import { formatarPreco } from '../lib/formato'
+import { registrarAtividadeAdministrativa } from '../lib/atividadeAdministrativa'
 import iconeAdicionar from '../assets/admin-icons/add-outline.svg'
 import iconeCasa from '../assets/admin-icons/home-outline.svg'
 import iconePincel from '../assets/admin-icons/pencil-outline.svg'
@@ -176,6 +177,7 @@ export function AdminJogos() {
     if (!window.confirm(`Desativar ${jogo.nome}? O jogo deixará de aparecer no catálogo.`)) return
     try {
       await jogoApi.desativar(jogo.id)
+      registrarAtividadeAdministrativa({ tipo: 'jogo', titulo: 'Jogo desativado', detalhe: jogo.nome })
       await carregar()
     } catch (error) {
       setErro(obterMensagemErro(error))
@@ -186,6 +188,7 @@ export function AdminJogos() {
     if (!window.confirm(`Ativar ${jogo.nome}? O jogo voltará a aparecer no catálogo.`)) return
     try {
       await jogoApi.ativar(jogo.id)
+      registrarAtividadeAdministrativa({ tipo: 'jogo', titulo: 'Jogo ativado', detalhe: jogo.nome })
       await carregar()
     } catch (error) {
       setErro(obterMensagemErro(error))
@@ -330,8 +333,13 @@ export function FormularioJogo() {
     formulario.idsGeneros.forEach((idGenero) => dados.append('idsGeneros', String(idGenero)))
     if (arquivoImagem) dados.append('imagem', arquivoImagem)
     try {
-      if (editando) await jogoApi.alterar(id, dados)
-      else await jogoApi.inserir(dados)
+      if (editando) {
+        await jogoApi.alterar(id, dados)
+        registrarAtividadeAdministrativa({ tipo: 'jogo', titulo: 'Jogo atualizado', detalhe: formulario.nome })
+      } else {
+        await jogoApi.inserir(dados)
+        registrarAtividadeAdministrativa({ tipo: 'jogo', titulo: 'Novo jogo cadastrado', detalhe: formulario.nome })
+      }
       navegar('/admin/jogos', { replace: true })
     } catch (error) {
       setErrosCampos(obterErrosDosCampos(error))

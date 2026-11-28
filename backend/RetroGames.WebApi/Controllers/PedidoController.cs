@@ -75,6 +75,7 @@ public sealed class PedidoController(IPedidoService service) : ControllerBase
         Total = detalhe.Pedido.Total,
         IdUsuario = detalhe.Pedido.IdUsuario,
         NomeCliente = detalhe.NomeCliente,
+        EmailCliente = detalhe.EmailCliente,
         IdSituacao = detalhe.Pedido.IdSituacao,
         Situacao = detalhe.Situacao,
         Itens = detalhe.Itens.Select(par => new ItemPedidoResponseApiModel
