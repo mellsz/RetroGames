@@ -4,6 +4,9 @@ import logoRetroGames from '../assets/logo-retrogames.png'
 import { IconeCarrinho, IconeLupa, IconePessoa } from './IconesNavbar'
 import { useAutenticacao } from '../contexts/AutenticacaoContext'
 import { useCarrinho } from '../contexts/CarrinhoContext'
+import iconeControlePerfil from '../assets/admin-icons/game-controller-profile.svg'
+import iconeChavePerfil from '../assets/admin-icons/build-profile.svg'
+import iconeSairPerfil from '../assets/admin-icons/power-profile.svg'
 
 const ANO_ATUAL = new Date().getFullYear()
 
@@ -232,14 +235,6 @@ export function Layout({ aoAbrirIntro }) {
                     Contato
                   </NavLink>
                 </li>
-                {ehAdministrador && (
-                  <li className="nav-item">
-                    <NavLink to="/admin" className="rg-nav-link nav-link" onClick={fecharMenus}>
-                      Administração
-                    </NavLink>
-                  </li>
-                )}
-                {estaAutenticado && !ehAdministrador && <li className="nav-item"><NavLink to="/meus-pedidos" className="rg-nav-link nav-link" onClick={fecharMenus}>Meus pedidos</NavLink></li>}
               </ul>
 
               <div className="rg-navbar-actions" ref={acoesRef}>
@@ -277,12 +272,15 @@ export function Layout({ aoAbrirIntro }) {
                     </button>
 
                     {estaAutenticado && painelAberto === 'conta' && (
-                      <div className="rg-nav-popover" role="dialog" aria-label="Área da conta">
-                        <p className="rg-nav-popover-titulo mb-1">Conta de {usuario?.nome}</p>
-                        <p className="rg-nav-popover-email">{usuario?.email}</p>
-                        {ehAdministrador && <Link to="/admin" className="rg-nav-popover-link" onClick={fecharMenus}>Administração</Link>}
-                        {!ehAdministrador && <Link to="/meus-pedidos" className="rg-nav-popover-link" onClick={fecharMenus}>Meus pedidos</Link>}
-                        <button type="button" className="btn btn-sm rg-btn-secondary w-100" onClick={aoSair}>Sair da conta</button>
+                      <div className="rg-nav-popover rg-nav-conta-card" role="dialog" aria-label="Área da conta">
+                        <div className="rg-nav-conta-identidade">
+                          <span className={`rg-nav-conta-icone ${ehAdministrador ? 'rg-nav-conta-icone--admin' : 'rg-nav-conta-icone--cliente'}`} aria-hidden="true"><img src={ehAdministrador ? iconeChavePerfil : iconeControlePerfil} alt="" /></span>
+                          <div><strong>{ehAdministrador ? 'Administrador' : usuario?.nome}</strong><span>{usuario?.email}</span></div>
+                        </div>
+                        <Link to={ehAdministrador ? '/admin' : '/meus-pedidos'} className="rg-nav-conta-acao" onClick={fecharMenus}>
+                          <span>{ehAdministrador ? 'Painel administrativo' : 'Meus pedidos'}</span><b aria-hidden="true">→</b>
+                        </Link>
+                        <button type="button" className="rg-nav-conta-sair" onClick={aoSair}><img src={iconeSairPerfil} alt="" aria-hidden="true" /><span>Sair da conta</span></button>
                       </div>
                     )}
                   </div>

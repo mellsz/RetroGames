@@ -385,6 +385,24 @@
   white-space: nowrap;
 }
 
+.rg-nav-conta-card { width: min(265px, calc(100vw - 2rem)); padding: .8rem; border-radius: 12px; background: linear-gradient(145deg, rgba(17, 16, 34, .98), rgba(10, 10, 22, .98)); }
+.rg-nav-conta-identidade { display: flex; align-items: center; gap: .6rem; min-width: 0; padding: .05rem .05rem .75rem; }
+.rg-nav-conta-icone { display: grid; width: 2.75rem; height: 2.75rem; flex: 0 0 2.75rem; place-items: center; border: 1px solid rgba(157, 36, 255, .65); border-radius: 9px; background: rgba(8, 7, 20, .85); color: var(--rg-purple-bright); box-shadow: 0 0 12px rgba(109, 40, 217, .18); }
+.rg-nav-conta-icone--cliente { color: #b56cff; }
+.rg-nav-conta-icone--admin { color: #c084fc; }
+.rg-nav-conta-icone img { width: 1.45rem; height: 1.45rem; }
+.rg-nav-conta-identidade > div { display: grid; min-width: 0; gap: .22rem; }
+.rg-nav-conta-identidade strong { overflow: hidden; color: var(--rg-text-primary); font-size: .92rem; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+.rg-nav-conta-identidade span { overflow: hidden; color: #b7acd4; font-size: .7rem; text-overflow: ellipsis; white-space: nowrap; }
+.rg-nav-conta-acao { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .55rem; min-height: 2.5rem; margin-top: .25rem; margin-bottom: 1.05rem; padding: .45rem .65rem; border: 1px solid rgba(157, 36, 255, .92); border-radius: 8px; background: linear-gradient(135deg, rgba(109, 40, 217, .32), rgba(56, 26, 96, .45)); color: var(--rg-text-primary); font-size: .78rem; font-weight: 700; text-decoration: none; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+.rg-nav-conta-acao::after { position: absolute; right: 0; bottom: -.75rem; left: 0; height: 1px; background: rgba(167, 75, 255, .48); content: ''; }
+.rg-nav-conta-acao:hover { border-color: var(--rg-cyan); background: rgba(109, 40, 217, .48); color: var(--rg-text-primary); transform: translateY(-1px); }
+.rg-nav-conta-acao b { color: var(--rg-text-primary); font-size: 1.1rem; font-weight: 400; line-height: 1; }
+.rg-nav-conta-sair { position: relative; display: flex; align-items: center; justify-content: center; gap: .4rem; width: 100%; margin-top: .65rem; padding-bottom: .05rem; border: 0; background: transparent; color: var(--rg-text-primary); font-size: .68rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.rg-nav-conta-sair::after { position: absolute; right: 0; bottom: -.75rem; left: 0; height: 1px; background: rgba(167, 75, 255, .48); content: ''; }
+.rg-nav-conta-sair img { display: block; width: 1rem; height: 1rem; transform: translateY(.05rem); }
+.rg-nav-conta-sair:hover { color: #ff9bab; }
+
 .rg-navbar-toggler {
   border: 1px solid var(--rg-purple-dim);
   border-radius: 8px;
