@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import './App.css'
 import { IntroArcade } from './components/IntroArcade'
 import { Layout } from './components/Layout'
@@ -22,6 +22,7 @@ import { Sobre } from './pages/Sobre'
 
 function App() {
   const location = useLocation()
+  const navegar = useNavigate()
   const [introAberta, setIntroAberta] = useState(() => {
     const jaViuIntro = sessionStorage.getItem('rg_intro_vista') === '1'
     const entradaInicialCatalogo = location.pathname === '/' && location.search === ''
@@ -31,6 +32,7 @@ function App() {
   function fecharIntro() {
     sessionStorage.setItem('rg_intro_vista', '1')
     setIntroAberta(false)
+    if (location.pathname === '/') navegar('/inicio', { replace: true })
   }
 
   function abrirIntro() {
