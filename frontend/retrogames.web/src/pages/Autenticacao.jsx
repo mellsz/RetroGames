@@ -1,8 +1,21 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import fundoHero from '../assets/arcade/background-hero-inicio.png'
+import controlePixel from '../assets/arcade/controle-login-pixel.png'
 import { obterErrosDosCampos, obterMensagemErro } from '../api/erros'
 import { useAutenticacao } from '../contexts/AutenticacaoContext'
+
+function IconeUsuario() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5.5 20c.5-3.3 2.9-5 6.5-5s6 1.7 6.5 5" /></svg>
+}
+
+function IconeEmail() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+}
+
+function IconeSenha() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+}
 
 function MensagemCampo({ mensagem }) {
   return mensagem ? <small className="rg-form-erro">{mensagem}</small> : null
@@ -61,44 +74,51 @@ export function Autenticacao({ modo }) {
       <img className="rg-autenticacao-fundo" src={fundoHero} alt="" aria-hidden="true" />
       <div className="rg-autenticacao-sombra" aria-hidden="true" />
       <div className="rg-autenticacao-cartao">
-        <span className="rg-autenticacao-icone" aria-hidden="true">🎮</span>
+        <img className="rg-autenticacao-icone" src={controlePixel} alt="" aria-hidden="true" />
         <h1 id="titulo-autenticacao">{cadastro ? 'Criar sua conta' : 'Bem-vindo de volta!'}</h1>
         <p>
           {cadastro
-            ? 'Cadastre-se para acompanhar seus pedidos e salvar seus favoritos.'
+            ? 'Entre para salvar seus favoritos, acompanhar pedidos e muito mais!'
             : 'Faça login para continuar sua jornada no mundo dos games.'}
         </p>
 
         <form onSubmit={aoEnviar} noValidate>
           {cadastro && (
             <label className="rg-form-campo">
-              <span>Nome de usuário</span>
-              <input name="nome" autoComplete="name" placeholder="Como podemos chamar você?" />
+              <span className="rg-form-rotulo">Nome de usuário</span>
+              <span className="rg-form-entrada"><IconeUsuario /><input name="nome" autoComplete="name" placeholder="Nome de usuário" /></span>
               <MensagemCampo mensagem={errosCampos.nome?.[0]} />
             </label>
           )}
           <label className="rg-form-campo">
-            <span>E-mail</span>
-            <input name="email" type="email" autoComplete="email" placeholder="voce@exemplo.com" />
+            <span className="rg-form-rotulo">E-mail</span>
+            <span className="rg-form-entrada"><IconeEmail /><input name="email" type="email" autoComplete="email" placeholder="E-mail" /></span>
             <MensagemCampo mensagem={errosCampos.email?.[0]} />
           </label>
           <label className="rg-form-campo">
-            <span>Senha</span>
-            <span className="rg-form-senha">
-              <input name="senha" type={senhaVisivel ? 'text' : 'password'} autoComplete={cadastro ? 'new-password' : 'current-password'} placeholder="Sua senha" />
+            <span className="rg-form-rotulo">Senha</span>
+            <span className="rg-form-entrada rg-form-senha">
+              <IconeSenha /><input name="senha" type={senhaVisivel ? 'text' : 'password'} autoComplete={cadastro ? 'new-password' : 'current-password'} placeholder="Senha" />
               <button type="button" onClick={() => setSenhaVisivel((visivel) => !visivel)} aria-label={senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'}>{senhaVisivel ? '◉' : '◌'}</button>
             </span>
             <MensagemCampo mensagem={errosCampos.senha?.[0]} />
           </label>
           {cadastro && (
             <label className="rg-form-campo">
-              <span>Confirmar senha</span>
-              <span className="rg-form-senha">
-                <input name="confirmacaoSenha" type={confirmacaoSenhaVisivel ? 'text' : 'password'} autoComplete="new-password" placeholder="Repita a senha" />
+              <span className="rg-form-rotulo">Confirmar senha</span>
+              <span className="rg-form-entrada rg-form-senha">
+                <IconeSenha /><input name="confirmacaoSenha" type={confirmacaoSenhaVisivel ? 'text' : 'password'} autoComplete="new-password" placeholder="Confirmar senha" />
                 <button type="button" onClick={() => setConfirmacaoSenhaVisivel((visivel) => !visivel)} aria-label={confirmacaoSenhaVisivel ? 'Ocultar senha' : 'Mostrar senha'}>{confirmacaoSenhaVisivel ? '◉' : '◌'}</button>
               </span>
               <MensagemCampo mensagem={errosCampos.confirmacaoSenha?.[0]} />
             </label>
+          )}
+
+          {!cadastro && (
+            <div className="rg-autenticacao-opcoes">
+              <label><input type="checkbox" name="lembrar" /> <span>Lembrar de mim</span></label>
+              <a href="mailto:suporte@retrogames.local?subject=Recuperação%20de%20senha">Esqueceu sua senha?</a>
+            </div>
           )}
 
           {erro && <p className="rg-form-alerta" role="alert">{erro}</p>}

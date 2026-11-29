@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { obterMensagemErro } from '../api/erros'
 import { jogoApi, pedidoApi } from '../api/servicos'
 import { formatarPreco } from '../lib/formato'
@@ -27,6 +27,8 @@ function normalizarNome(valor = '') {
 function obterCapaLocal(nome) {
   const nomeNormalizado = normalizarNome(nome)
   const capasExatas = {
+    [normalizarNome('Castlevania: Symphony of the Night')]: 'Castlevania_Symphony_of_the_Night_Capa_playstation.jpg',
+    [normalizarNome('Gran Turismo 2')]: 'GranTurismo2_Playstation.jpg',
     [normalizarNome('Phantasy Star IV')]: 'Phantasy_Star_EotM_cover_MegaDrive.jpg',
     [normalizarNome('Sonic the Hedgehog 2')]: 'Sonic_Megadrive.jpg',
     [normalizarNome('River Raid')]: 'River_Raid_Atari2600.jpg',
@@ -66,8 +68,7 @@ function IconeResumo({ src }) {
 
 export function AdminPedidoDetalhe() {
   const { id } = useParams()
-  const [params] = useSearchParams()
-  const numeroVisual = params.get('numero') || id
+  const numeroVisual = id
   const seletorSituacaoRef = useRef(null)
   const [pedido, setPedido] = useState(null)
   const [jogos, setJogos] = useState({})

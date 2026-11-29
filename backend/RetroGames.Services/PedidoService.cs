@@ -57,7 +57,7 @@ public sealed class PedidoService(IRepositorySet repositorios, IUsuarioAtualServ
                 ValorUnitario = jogo.Preco,
             };
             await repositorios.ItemPedido.InserirAsync(item);
-            detalhes.Add(new ItemPedidoDetalhe(item, jogo.Nome));
+            detalhes.Add(new ItemPedidoDetalhe(item, jogo.Nome, jogo.Imagem));
         }
         transacao.Complete();
         return new PedidoDetalhe(pedido, "Pendente", detalhes);
@@ -152,9 +152,9 @@ public sealed class PedidoService(IRepositorySet repositorios, IUsuarioAtualServ
         if (pedidos.Count == 0) return [];
         var itens = await repositorios.ItemPedido.ListarPorPedidosAsync(pedidos.Select(pedido => pedido.Id).ToArray());
         var situacoes = await repositorios.SituacaoPedido.ListarAsync();
-        var nomes = new Dictionary<int, string>();
+        var jogos = new Dictionary<int, Jogo?>();
         foreach (var idJogo in itens.Select(item => item.IdJogo).Distinct())
-            nomes[idJogo] = (await repositorios.Jogo.BuscarPorIdAsync(idJogo))?.Nome ?? "Jogo indisponível";
+            jogos[idJogo] = await repositorios.Jogo.BuscarPorIdAsync(idJogo);
         var clientes = new Dictionary<int, string>();
         var emailsClientes = new Dictionary<int, string>();
         foreach (var idUsuario in pedidos.Select(pedido => pedido.IdUsuario).Distinct())
@@ -168,7 +168,11 @@ public sealed class PedidoService(IRepositorySet repositorios, IUsuarioAtualServ
             pedido,
             situacoes.FirstOrDefault(situacao => situacao.Id == pedido.IdSituacao)?.Descricao ?? "Desconhecida",
             itens.Where(item => item.IdPedido == pedido.Id)
-                .Select(item => new ItemPedidoDetalhe(item, nomes[item.IdJogo])).ToList(),
+                .Select(item =>
+                {
+                    var jogo = jogos[item.IdJogo];
+                    return new ItemPedidoDetalhe(item, jogo?.Nome ?? "Jogo indisponível", jogo?.Imagem);
+                }).ToList(),
             clientes[pedido.IdUsuario],
             emailsClientes[pedido.IdUsuario])).ToList();
     }

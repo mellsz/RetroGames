@@ -82,6 +82,7 @@ public sealed class PedidoController(IPedidoService service) : ControllerBase
         {
             IdJogo = par.Item.IdJogo,
             NomeJogo = par.NomeJogo,
+            Imagem = par.Imagem,
             Quantidade = par.Item.Quantidade,
             ValorUnitario = par.Item.ValorUnitario,
             Subtotal = par.Item.ValorUnitario * par.Item.Quantidade,

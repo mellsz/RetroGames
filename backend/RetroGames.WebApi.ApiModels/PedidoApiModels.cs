@@ -20,6 +20,7 @@ public sealed class ItemPedidoResponseApiModel
 {
     public int IdJogo { get; set; }
     public string NomeJogo { get; set; } = string.Empty;
+    public string? Imagem { get; set; }
     public int Quantidade { get; set; }
     public decimal ValorUnitario { get; set; }
     public decimal Subtotal { get; set; }

@@ -49,7 +49,7 @@ export function CardJogo({ jogo }) {
         <div className="d-flex align-items-start justify-content-between gap-2">
           <span className="rg-badge-plataforma">{jogo.nomePlataforma}</span>
           {esgotado ? (
-            <span className="rg-badge-esgotado">ESGOTADO</span>
+            <span className="rg-badge-esgotado">Esgotado</span>
           ) : (
             <span className="rg-badge-disponivel">Disponível</span>
           )}

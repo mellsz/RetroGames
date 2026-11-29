@@ -98,25 +98,18 @@ export function AdminPedidos() {
   }, [])
 
   const pedidosOrdenados = useMemo(() => [...pedidos].sort((a, b) => (obterData(b.dataPedido)?.getTime() ?? 0) - (obterData(a.dataPedido)?.getTime() ?? 0)), [pedidos])
-  const pedidosEmOrdemDeCriacao = useMemo(() => [...pedidos].sort((a, b) => {
-    const diferencaData = (obterData(a.dataPedido)?.getTime() ?? 0) - (obterData(b.dataPedido)?.getTime() ?? 0)
-    return diferencaData || Number(a.id) - Number(b.id)
-  }), [pedidos])
-  const numeroVisualPorId = useMemo(() => new Map(pedidosEmOrdemDeCriacao.map((pedido, indice) => [pedido.id, indice + 1])), [pedidosEmOrdemDeCriacao])
-
   const pedidosFiltrados = useMemo(() => {
     const termo = busca.trim().toLowerCase()
     const limite = periodo === 'todos' ? null : new Date(Date.now() - Number(periodo) * 24 * 60 * 60 * 1000)
     return pedidosOrdenados.filter((pedido) => {
       const cliente = pedido.nomeCliente || `#${pedido.idUsuario}`
-      const numero = numeroVisualPorId.get(pedido.id) ?? pedido.id
-      const correspondeBusca = !termo || `#${numero} #${pedido.id} ${cliente}`.toLowerCase().includes(termo)
+      const correspondeBusca = !termo || `#${pedido.id} ${cliente}`.toLowerCase().includes(termo)
       const correspondeSituacao = !filtroSituacao || String(pedido.idSituacao) === filtroSituacao
       const data = obterData(pedido.dataPedido)
       const correspondePeriodo = !limite || (data && data >= limite)
       return correspondeBusca && correspondeSituacao && correspondePeriodo
     })
-  }, [busca, filtroSituacao, numeroVisualPorId, pedidosOrdenados, periodo])
+  }, [busca, filtroSituacao, pedidosOrdenados, periodo])
 
   const pedidosPagina = pedidosFiltrados.slice((pagina - 1) * TAMANHO_PAGINA, pagina * TAMANHO_PAGINA)
   const totalPaginas = Math.max(1, Math.ceil(pedidosFiltrados.length / TAMANHO_PAGINA))
@@ -170,7 +163,7 @@ export function AdminPedidos() {
       {erro && <p className="rg-form-alerta" role="alert">{erro}</p>}
       {carregando && <p className="rg-admin-jogos-estado">Carregando pedidos...</p>}
       {!carregando && pedidosFiltrados.length === 0 && <p className="rg-admin-jogos-estado">Nenhum pedido encontrado para os filtros selecionados.</p>}
-      {!carregando && pedidosFiltrados.length > 0 && <div className="rg-admin-pedidos-tabela-wrap"><table className="rg-admin-pedidos-tabela"><thead><tr><th>Pedido</th><th>Cliente</th><th>Data</th><th>Total</th><th>Situação</th><th>Ações</th></tr></thead><tbody>{pedidosPagina.map((pedido) => { const classe = classeSituacao(pedido.idSituacao); const situacao = situacoes.find((item) => Number(item.id) === Number(pedido.idSituacao))?.descricao ?? 'Desconhecida'; const cliente = pedido.nomeCliente || `#${pedido.idUsuario}`; const numeroVisual = numeroVisualPorId.get(pedido.id) ?? pedido.id; return <tr key={pedido.id}><td><strong>#{numeroVisual}</strong></td><td>{cliente}</td><td>{formatarDataHora(pedido.dataPedido)}</td><td>{formatarPreco(pedido.total)}</td><td><span className={`rg-admin-pedidos-status rg-admin-pedidos-status--${classe}`}><i aria-hidden="true" />{situacao}</span></td><td><Link className="rg-admin-pedidos-ver" to={`/admin/pedidos/${pedido.id}?numero=${numeroVisual}`}><img className="rg-admin-pedidos-olho" src={iconeOlho} alt="" aria-hidden="true" />Ver pedido</Link></td></tr> })}</tbody></table></div>}
+      {!carregando && pedidosFiltrados.length > 0 && <div className="rg-admin-pedidos-tabela-wrap"><table className="rg-admin-pedidos-tabela"><thead><tr><th>Pedido</th><th>Cliente</th><th>Data</th><th>Total</th><th>Situação</th><th>Ações</th></tr></thead><tbody>{pedidosPagina.map((pedido) => { const classe = classeSituacao(pedido.idSituacao); const situacao = situacoes.find((item) => Number(item.id) === Number(pedido.idSituacao))?.descricao ?? 'Desconhecida'; const cliente = pedido.nomeCliente || `#${pedido.idUsuario}`; return <tr key={pedido.id}><td><strong>#{pedido.id}</strong></td><td>{cliente}</td><td>{formatarDataHora(pedido.dataPedido)}</td><td>{formatarPreco(pedido.total)}</td><td><span className={`rg-admin-pedidos-status rg-admin-pedidos-status--${classe}`}><i aria-hidden="true" />{situacao}</span></td><td><Link className="rg-admin-pedidos-ver" to={`/admin/pedidos/${pedido.id}`}><img className="rg-admin-pedidos-olho" src={iconeOlho} alt="" aria-hidden="true" />Ver pedido</Link></td></tr> })}</tbody></table></div>}
       {!carregando && pedidosFiltrados.length > 0 && <div className="rg-admin-pedidos-rodape"><span>Mostrando {primeiroItem}–{ultimoItem} de {pedidosFiltrados.length} pedidos</span>{totalPaginas > 1 && <div className="rg-admin-pedidos-paginacao"><button type="button" aria-label="Página anterior" disabled={pagina <= 1} onClick={() => setPagina((atual) => atual - 1)}>‹</button>{Array.from({ length: totalPaginas }, (_, indice) => indice + 1).map((numero) => <button type="button" className={numero === pagina ? 'ativo' : ''} key={numero} onClick={() => setPagina(numero)}>{numero}</button>)}<button type="button" aria-label="Próxima página" disabled={pagina >= totalPaginas} onClick={() => setPagina((atual) => atual + 1)}>›</button></div>}</div>}
     </section>
   )

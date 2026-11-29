@@ -13,6 +13,21 @@ const FORMULARIO_INICIAL = {
   nome: '', descricao: '', anoLancamento: '', preco: '', estoque: '', idPlataforma: '', idCondicaoJogo: '', idsGeneros: [], ativo: true,
 }
 
+function formatarPrecoFormulario(valor) {
+  if (valor === null || valor === undefined || valor === '') return ''
+  const numero = Number(valor)
+  return Number.isFinite(numero) ? numero.toFixed(2).replace('.', ',') : String(valor)
+}
+
+function normalizarPrecoParaApi(valor) {
+  const texto = String(valor ?? '').trim().replace(/\s/g, '')
+  if (!texto) return ''
+
+  // O formulário aceita o padrão brasileiro (150,90). A API recebe
+  // multipart/form-data e espera o separador decimal invariável (150.90).
+  return texto.includes(',') ? texto.replace(/\./g, '').replace(',', '.') : texto
+}
+
 function ErroCampo({ erros, nome }) {
   return erros[nome]?.[0] ? <small className="rg-form-erro">{erros[nome][0]}</small> : null
 }
@@ -259,7 +274,7 @@ export function FormularioJogo() {
         setGeneros(listaGeneros)
         if (jogo) {
           setFormulario({
-            nome: jogo.nome, descricao: jogo.descricao ?? '', anoLancamento: String(jogo.anoLancamento), preco: String(jogo.preco), estoque: String(jogo.estoque),
+            nome: jogo.nome, descricao: jogo.descricao ?? '', anoLancamento: String(jogo.anoLancamento), preco: formatarPrecoFormulario(jogo.preco), estoque: String(jogo.estoque),
             idPlataforma: String(jogo.idPlataforma), idCondicaoJogo: String(jogo.idCondicaoJogo), idsGeneros: jogo.generos.map((genero) => genero.id), ativo: jogo.ativo,
           })
           setImagemPreview(jogo.imagem || obterCapaAdmin(jogo) || '')
@@ -325,7 +340,7 @@ export function FormularioJogo() {
     dados.append('nome', formulario.nome)
     dados.append('descricao', formulario.descricao)
     dados.append('anoLancamento', formulario.anoLancamento)
-    dados.append('preco', formulario.preco)
+    dados.append('preco', normalizarPrecoParaApi(formulario.preco))
     dados.append('estoque', formulario.estoque)
     dados.append('idPlataforma', formulario.idPlataforma)
     dados.append('idCondicaoJogo', formulario.idCondicaoJogo)
@@ -383,7 +398,7 @@ export function FormularioJogo() {
             </div>
             <div className="rg-admin-jogo-form-field">
               <label htmlFor="jogo-preco">Preço (R$) <em>*</em></label>
-              <input id="jogo-preco" name="preco" type="number" step="0.01" min="0" value={formulario.preco} onChange={atualizarCampo} />
+              <input id="jogo-preco" name="preco" type="text" inputMode="decimal" autoComplete="off" value={formulario.preco} onChange={atualizarCampo} />
               <ErroCampo erros={errosCampos} nome="preco" />
             </div>
             <div className="rg-admin-jogo-form-field">

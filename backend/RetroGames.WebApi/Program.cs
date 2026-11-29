@@ -5,6 +5,7 @@ using RetroGames.WebApi.Configuration;
 using RetroGames.WebApi.ActionFilters;
 using RetroGames.WebApi.ApiModels;
 using RetroGames.WebApi.Middlewares;
+using RetroGames.WebApi.ModelBinders;
 using RetroGames.WebApi.Services;
 
 Env.TraversePath().Load();
@@ -28,7 +29,11 @@ builder.Services.AddAutorizacao();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<RetroGames.Services.IUsuarioAtualService, UsuarioAtualService>();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
-builder.Services.AddControllers(options => options.Filters.Add<FluentValidationFilter>());
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<FluentValidationFilter>();
+    options.ModelBinderProviders.Insert(0, new DecimalModelBinderProvider());
+});
 builder.Services.Configure<ApiBehaviorOptions>(options =>
 {
     options.InvalidModelStateResponseFactory = context => new BadRequestObjectResult(
