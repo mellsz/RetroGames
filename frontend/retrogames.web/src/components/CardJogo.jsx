@@ -16,7 +16,7 @@ function normalizarNome(valor) {
     .replace(/[^a-z0-9]/g, '')
 }
 
-function obterCapa(nomeJogo) {
+export function obterCapa(nomeJogo) {
   const nomeNormalizado = normalizarNome(nomeJogo)
   const nomeArquivosEspecificos = {
     [normalizarNome('Phantasy Star IV')]: 'Phantasy_Star_EotM_cover_MegaDrive.jpg',

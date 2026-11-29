@@ -4,17 +4,65 @@ import { jogoApi } from '../../api/servicos'
 import { obterMensagemErro } from '../../api/erros'
 import { formatarPreco } from '../../lib/formato'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado'
+import { IconeCarrinho } from '../../components/IconesNavbar'
+import { obterCapa } from '../../components/CardJogo'
 import { useCarrinho } from '../../contexts/CarrinhoContext'
+
+function IconeDetalhe({ tipo }) {
+  const propriedades = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.8,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    'aria-hidden': true,
+  }
+
+  const desenhos = {
+    midia: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="2.2" /><path d="M12 5.5v2" /></>,
+    estado: <><path d="m12 3 2.2 2.1 3-.2.9 2.9 2.6 1.5-1.1 2.8 1.1 2.8-2.6 1.5-.9 2.9-3-.2L12 21l-2.2-2.1-3 .2-.9-2.9-2.6-1.5 1.1-2.8-1.1-2.8 2.6-1.5.9-2.9 3 .2L12 3Z" /><path d="m8.8 12.2 2 2 4.5-4.5" /></>,
+    acessorios: <><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></>,
+  }
+
+  return <svg {...propriedades}>{desenhos[tipo]}</svg>
+}
+
+function IconeVoltar() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+}
+
+function CardRelacionado({ jogo, aoAdicionar }) {
+  const capa = jogo.imagem || obterCapa(jogo.nome)
+
+  return (
+    <article className="rg-detalhe-relacionado-card">
+      <Link to={`/jogos/${jogo.id}`} className="rg-detalhe-relacionado-capa" aria-label={`Ver detalhes de ${jogo.nome}`}>
+        {capa ? <img src={capa} alt={`Capa de ${jogo.nome}`} loading="lazy" /> : <span className="rg-detalhe-capa-placeholder" aria-hidden="true">◆</span>}
+      </Link>
+      <div className="rg-detalhe-relacionado-info">
+        <Link to={`/jogos/${jogo.id}`} className="rg-detalhe-relacionado-nome">{jogo.nome}</Link>
+        <span>{jogo.nomePlataforma} · {jogo.anoLancamento}</span>
+        <span>{jogo.descricaoCondicao}</span>
+        <strong>{formatarPreco(jogo.preco)}</strong>
+      </div>
+      <button type="button" className="rg-detalhe-relacionado-acao" aria-label={`Adicionar ${jogo.nome} ao carrinho`} disabled={jogo.estoque <= 0 || jogo.ativo === false} onClick={() => aoAdicionar(jogo)}>
+        <IconeCarrinho />
+      </button>
+    </article>
+  )
+}
 
 export function DetalheJogo() {
   const { id } = useParams()
-
+  const { adicionar } = useCarrinho()
   const [jogo, setJogo] = useState(null)
+  const [relacionados, setRelacionados] = useState([])
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState(null)
   const [tentativa, setTentativa] = useState(0)
   const [adicionado, setAdicionado] = useState('')
-  const { adicionar } = useCarrinho()
+  const [quantidade, setQuantidade] = useState(1)
 
   useEffect(() => {
     let ativo = true
@@ -22,11 +70,31 @@ export function DetalheJogo() {
     async function carregarDetalhe() {
       setCarregando(true)
       setErro(null)
+      setAdicionado('')
+      setQuantidade(1)
 
       try {
         const dados = await jogoApi.buscarPorId(id)
-        if (ativo) {
-          setJogo(dados)
+        if (!ativo) return
+
+        setJogo(dados)
+        setRelacionados([])
+
+        try {
+          const mesmoCatalogo = await jogoApi.listar({ pagina: 1, tamanhoPagina: 50, idPlataforma: dados.idPlataforma })
+          let candidatos = Array.isArray(mesmoCatalogo?.itens) ? mesmoCatalogo.itens : []
+          candidatos = candidatos.filter((item) => item.id !== dados.id && item.ativo !== false)
+
+          if (candidatos.length < 4) {
+            const todos = await jogoApi.listar({ pagina: 1, tamanhoPagina: 50 })
+            const complementos = (Array.isArray(todos?.itens) ? todos.itens : [])
+              .filter((item) => item.id !== dados.id && item.ativo !== false && !candidatos.some((atual) => atual.id === item.id))
+            candidatos = [...candidatos, ...complementos]
+          }
+
+          if (ativo) setRelacionados(candidatos.slice(0, 4))
+        } catch {
+          // Os relacionados são complementares; a página principal continua funcional se essa busca falhar.
         }
       } catch (error) {
         if (ativo) {
@@ -34,9 +102,7 @@ export function DetalheJogo() {
           setErro(obterMensagemErro(error))
         }
       } finally {
-        if (ativo) {
-          setCarregando(false)
-        }
+        if (ativo) setCarregando(false)
       }
     }
 
@@ -52,134 +118,103 @@ export function DetalheJogo() {
 
   if (erro || !jogo) {
     return (
-      <section className="rg-pagina-enter">
-        <div className="mb-3">
-          <Link to="/" className="text-decoration-none">
-            ← Voltar ao catálogo
-          </Link>
-        </div>
-        <MensagemErro
-          mensagem={erro ?? 'Jogo não encontrado.'}
-          aoTentarNovamente={() => setTentativa((valor) => valor + 1)}
-        />
+      <section className="rg-pagina-enter rg-pagina-detalhe">
+        <div className="rg-detalhe-voltar"><Link to="/" className="rg-carrinho-voltar"><IconeVoltar /><span>Voltar ao catálogo</span></Link></div>
+        <MensagemErro mensagem={erro ?? 'Jogo não encontrado.'} aoTentarNovamente={() => setTentativa((valor) => valor + 1)} />
       </section>
     )
   }
 
-  const esgotado = jogo.estoque <= 0
-  const descricaoValida =
-    typeof jogo.descricao === 'string' && jogo.descricao.trim() !== ''
-      ? jogo.descricao.trim()
-      : null
+  const esgotado = jogo.estoque <= 0 || jogo.ativo === false
+  const capa = jogo.imagem || obterCapa(jogo.nome)
+  const descricao = typeof jogo.descricao === 'string' && jogo.descricao.trim() ? jogo.descricao.trim() : 'Nenhuma descrição cadastrada para este título.'
+  const plataformaNormalizada = String(jogo.nomePlataforma ?? '').toLowerCase()
+  const usaMidiaCd = plataformaNormalizada.includes('playstation') || plataformaNormalizada.includes('sega saturn')
+
+  function adicionarAoCarrinho() {
+    const sucesso = adicionar(jogo, quantidade)
+    setAdicionado(sucesso ? 'Jogo adicionado ao carrinho.' : 'Limite de quantidade ou estoque atingido.')
+  }
+
+  function adicionarRelacionado(jogoRelacionado) {
+    const sucesso = adicionar(jogoRelacionado)
+    setAdicionado(sucesso ? 'Jogo relacionado adicionado ao carrinho.' : 'Limite de quantidade ou estoque atingido.')
+  }
 
   return (
-    <section className="rg-pagina-enter">
-      <nav aria-label="Caminho de navegação" className="mb-3">
-        <Link to="/" className="text-decoration-none fw-medium">
-          ← Voltar ao catálogo
-        </Link>
-      </nav>
+    <section className="rg-pagina-enter rg-pagina-detalhe">
+      <div className="rg-detalhe-voltar"><Link to="/" className="rg-carrinho-voltar"><IconeVoltar /><span>Voltar ao catálogo</span></Link></div>
 
-      <div className="rg-detalhe-card">
-        <div className="row g-4 align-items-stretch">
-          <div className="col-md-5">
-            <div className="rg-detalhe-vitrine h-100">
-              <div className="d-flex justify-content-between align-items-start gap-2">
-                <span className="rg-badge-plataforma">{jogo.nomePlataforma}</span>
-                {esgotado ? (
-                  <span className="rg-badge-esgotado">ESGOTADO</span>
-                ) : (
-                  <span className="rg-badge-disponivel">Disponível</span>
-                )}
-              </div>
-
-              <div className="my-4 text-center">
-                {jogo.imagem ? (
-                  <img className="rg-detalhe-capa-upload" src={jogo.imagem} alt={`Capa de ${jogo.nome}`} />
-                ) : (
-                  <>
-                    <p className="rg-font-pixel mb-2" style={{ fontSize: '0.78rem', color: 'var(--rg-violet)' }}>
-                      CARTRIDGE EDITION
-                    </p>
-                    <h2 className="h4 fw-bold mb-1" style={{ color: 'var(--rg-yellow)' }}>
-                      {jogo.nome}
-                    </h2>
-                    <p className="mb-0 small" style={{ color: 'var(--rg-text-secondary)' }}>
-                      Lançamento: {jogo.anoLancamento}
-                    </p>
-                  </>
-                )}
-              </div>
-
-              <div className="d-flex justify-content-between align-items-center small pt-2 border-top" style={{ borderColor: 'rgba(59, 31, 140, 0.5)' }}>
-                <span style={{ color: 'var(--rg-text-secondary)' }}>Condição</span>
-                <span className="fw-semibold">{jogo.descricaoCondicao}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="col-md-7 d-flex flex-column">
-            <h1 className="h2 fw-bold mb-2">{jogo.nome}</h1>
-
-            <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
-              <span className="rg-badge-plataforma">{jogo.nomePlataforma}</span>
-              <span className="small" style={{ color: 'var(--rg-text-secondary)' }}>
-                Ano {jogo.anoLancamento}
-              </span>
-              <span className="small" style={{ color: 'var(--rg-violet)' }}>
-                · {jogo.descricaoCondicao}
-              </span>
-            </div>
-
-            {Array.isArray(jogo.generos) && jogo.generos.length > 0 && (
-              <div className="d-flex flex-wrap gap-2 mb-3">
-                {jogo.generos.map((genero) => (
-                  <span key={genero.id ?? genero.nome} className="rg-pill-genero">
-                    {genero.nome}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            <div className="d-flex flex-wrap align-items-center gap-3 mb-4">
-              <span className="rg-preco" style={{ fontSize: '1.75rem' }}>
-                {formatarPreco(jogo.preco)}
-              </span>
-              {esgotado ? (
-                <span className="rg-badge-esgotado">ESGOTADO</span>
-              ) : (
-                <span className="rg-badge-disponivel">
-                  {jogo.estoque === 1 ? '1 unidade em estoque' : `${jogo.estoque} unidades em estoque`}
-                </span>
-              )}
-            </div>
-
-            <div className="mb-4">
-              <h2 className="h6 fw-semibold mb-2">Sobre o jogo</h2>
-              {descricaoValida ? (
-                <p className="rg-detalhe-descricao mb-0">{descricaoValida}</p>
-              ) : (
-                <p className="mb-0 small" style={{ color: 'var(--rg-text-muted)' }}>
-                  Nenhuma descrição cadastrada para este título.
-                </p>
-              )}
-            </div>
-
-            <div className="mt-auto d-grid gap-2">
-              <button type="button" className="rg-btn-primary" disabled={esgotado || jogo.ativo === false} onClick={() => setAdicionado(adicionar(jogo) ? 'Jogo adicionado ao carrinho.' : 'Limite de quantidade ou estoque atingido.')}>{esgotado ? 'Esgotado' : 'Adicionar ao carrinho'}</button>
-              {adicionado && <p role="status" className="rg-form-sucesso">{adicionado} <Link to="/carrinho">Ver carrinho</Link></p>}
-              <div className="rg-detalhe-selo">
-                Mídia física original verificada · Funcionando perfeitamente
-              </div>
-              <div className="pt-2">
-                <Link to="/" className="btn rg-btn-secondary">
-                  Voltar ao catálogo
-                </Link>
-              </div>
-            </div>
+      <article className="rg-detalhe-card rg-detalhe-card--prototipo">
+        <div className="rg-detalhe-vitrine rg-detalhe-vitrine--prototipo">
+          <div className="rg-detalhe-capa-area">
+            {capa ? <img className="rg-detalhe-capa-upload" src={capa} alt={`Capa de ${jogo.nome}`} /> : <span className="rg-detalhe-capa-placeholder" aria-hidden="true">◆</span>}
           </div>
         </div>
-      </div>
+
+        <div className="rg-detalhe-conteudo">
+          <h1>{jogo.nome}</h1>
+          <div className="rg-detalhe-meta">
+            <span className="rg-badge-plataforma">{jogo.nomePlataforma}</span>
+            <span>Ano {jogo.anoLancamento}</span>
+            <span>Condição: {jogo.descricaoCondicao}</span>
+          </div>
+
+          {Array.isArray(jogo.generos) && jogo.generos.length > 0 && (
+            <div className="rg-detalhe-generos">
+              {jogo.generos.map((genero) => <span key={genero.id ?? genero.nome} className="rg-pill-genero">{genero.nome}</span>)}
+            </div>
+          )}
+
+          <div className="rg-detalhe-preco-linha">
+            <strong className="rg-preco">{formatarPreco(jogo.preco)}</strong>
+            <span className={esgotado ? 'rg-badge-esgotado' : 'rg-badge-disponivel'}>{esgotado ? 'ESGOTADO' : 'EM ESTOQUE'}</span>
+          </div>
+
+          <div className="rg-detalhe-compra">
+            <div className="rg-detalhe-quantidade">
+              <span>Quantidade</span>
+              <div className="rg-detalhe-quantidade-controle">
+                <button type="button" onClick={() => setQuantidade((valor) => Math.max(1, valor - 1))} disabled={esgotado || quantidade <= 1} aria-label="Diminuir quantidade">−</button>
+                <strong>{quantidade}</strong>
+                <button type="button" onClick={() => setQuantidade((valor) => Math.min(10, jogo.estoque, valor + 1))} disabled={esgotado || quantidade >= Math.min(10, jogo.estoque)} aria-label="Aumentar quantidade">+</button>
+              </div>
+              <p>Subtotal: <strong>{formatarPreco(Number(jogo.preco) * quantidade)}</strong></p>
+            </div>
+            <button type="button" className="rg-btn-primary" disabled={esgotado} onClick={adicionarAoCarrinho}>
+              <IconeCarrinho /> {esgotado ? 'ESGOTADO' : 'ADICIONAR AO CARRINHO'}
+            </button>
+          </div>
+
+          <div className="rg-detalhe-sobre">
+            <h2>Sobre o jogo</h2>
+            <p>{descricao}</p>
+          </div>
+
+          <div className="rg-detalhe-informacoes">
+            <h2>Informações do item</h2>
+            <div className="rg-detalhe-informacoes-grid">
+              <div><IconeDetalhe tipo="midia" /><span><strong>Mídia</strong><small>{usaMidiaCd ? 'CD original' : 'Cartucho original'}</small></span></div>
+              <div><IconeDetalhe tipo="estado" /><span><strong>Ótimo estado</strong><small>Testado e funcionando</small></span></div>
+              <div><IconeDetalhe tipo="acessorios" /><span><strong>Acessórios</strong><small>{usaMidiaCd ? 'CD + Caixinha acrílica' : 'Apenas o cartucho'}</small></span></div>
+            </div>
+          </div>
+
+          {adicionado && <p role="status" className="rg-form-sucesso rg-detalhe-feedback">{adicionado} <Link to="/carrinho">Ver carrinho</Link></p>}
+        </div>
+      </article>
+
+      {relacionados.length > 0 && (
+        <section className="rg-detalhe-relacionados" aria-labelledby="jogos-relacionados-titulo">
+          <div className="rg-detalhe-relacionados-titulo">
+            <h2 id="jogos-relacionados-titulo">VOCÊ TAMBÉM PODE GOSTAR</h2>
+            <span aria-hidden="true" />
+          </div>
+          <div className="rg-detalhe-relacionados-grid">
+            {relacionados.map((item) => <CardRelacionado key={item.id} jogo={item} aoAdicionar={adicionarRelacionado} />)}
+          </div>
+        </section>
+      )}
     </section>
   )
 }

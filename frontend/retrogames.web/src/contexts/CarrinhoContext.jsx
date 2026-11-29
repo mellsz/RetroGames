@@ -21,15 +21,17 @@ export function CarrinhoProvider({ children }) {
     localStorage.setItem(CHAVE, JSON.stringify(itens))
   }, [itens])
 
-  function adicionar(jogo) {
+  function adicionar(jogo, quantidade = 1) {
     if (!jogo || jogo.estoque < 1 || jogo.ativo === false) return false
     const idJogo = Number(jogo.id)
+    const quantidadeSolicitada = Number(quantidade)
+    if (!Number.isInteger(quantidadeSolicitada) || quantidadeSolicitada < 1 || quantidadeSolicitada > 10) return false
     const atual = itens.find((item) => item.idJogo === idJogo)
-    if (atual && atual.quantidade >= Math.min(10, jogo.estoque)) return false
+    if ((atual?.quantidade ?? 0) + quantidadeSolicitada > Math.min(10, jogo.estoque)) return false
     setItens((anteriores) => {
       const existente = anteriores.find((item) => item.idJogo === idJogo)
-      if (existente) return anteriores.map((item) => item.idJogo === idJogo ? { ...item, quantidade: item.quantidade + 1 } : item)
-      return [...anteriores, { idJogo, quantidade: 1 }]
+      if (existente) return anteriores.map((item) => item.idJogo === idJogo ? { ...item, quantidade: item.quantidade + quantidadeSolicitada } : item)
+      return [...anteriores, { idJogo, quantidade: quantidadeSolicitada }]
     })
     return true
   }
