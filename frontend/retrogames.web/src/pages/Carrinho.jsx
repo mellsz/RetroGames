@@ -128,7 +128,15 @@ export function Carrinho() {
       <p className="rg-admin-etiqueta">Sua seleção</p>
       <h1>Carrinho de compras</h1>
     </header>
-    {carregando ? <p className="rg-carrinho-estado">Carregando preços e estoque...</p> : itens.length === 0 ? <div className="rg-compras-vazio rg-carrinho-vazio"><p>Seu carrinho está vazio.</p><Link className="rg-btn-primary" to="/">Explorar catálogo</Link></div> : <div className="rg-carrinho-grade">
+    {carregando ? <p className="rg-carrinho-estado">Carregando preços e estoque...</p> : itens.length === 0 ? <div className="rg-compras-vazio rg-carrinho-vazio">
+      <div className="rg-carrinho-vazio-icone" aria-hidden="true"><IconeCarrinhoResumo /></div>
+      <div className="rg-carrinho-vazio-conteudo">
+        <span className="rg-carrinho-vazio-etiqueta">SELEÇÃO VAZIA</span>
+        <h2>Seu carrinho está esperando por você</h2>
+        <p>Explore o catálogo e adicione seus próximos clássicos à coleção.</p>
+        <Link className="rg-btn-primary" to="/">Explorar catálogo<span className="rg-carrinho-vazio-seta" aria-hidden="true">→</span></Link>
+      </div>
+    </div> : <div className="rg-carrinho-grade">
       <div className="rg-carrinho-lista">
         {erro && <p className="rg-form-alerta" role="alert">{erro}</p>}
         {itens.map((item) => {
