@@ -17,6 +17,12 @@ function IconeSenha() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
 }
 
+function IconeOlho({ fechado = false }) {
+  return fechado
+    ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c5.2 0 8.5 5 8.5 7s-3.3 7-8.5 7a9.9 9.9 0 0 1-5.7-1.8" /><path d="M5.3 16.8C3.9 15.5 3 13.4 3 12c0-1.2 1.8-4.1 4.9-5.9" /></svg>
+    : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.3-7 9-7 9 7 9 7-3.3 7-9 7-9-7-9-7Z" /><circle cx="12" cy="12" r="2.5" /></svg>
+}
+
 function MensagemCampo({ mensagem }) {
   return mensagem ? <small className="rg-form-erro">{mensagem}</small> : null
 }
@@ -99,7 +105,7 @@ export function Autenticacao({ modo }) {
             <span className="rg-form-rotulo">Senha</span>
             <span className="rg-form-entrada rg-form-senha">
               <IconeSenha /><input name="senha" type={senhaVisivel ? 'text' : 'password'} autoComplete={cadastro ? 'new-password' : 'current-password'} placeholder="Senha" />
-              <button type="button" onClick={() => setSenhaVisivel((visivel) => !visivel)} aria-label={senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'}>{senhaVisivel ? '◉' : '◌'}</button>
+              <button type="button" onClick={() => setSenhaVisivel((visivel) => !visivel)} aria-label={senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'}><IconeOlho fechado={!senhaVisivel} /></button>
             </span>
             <MensagemCampo mensagem={errosCampos.senha?.[0]} />
           </label>
@@ -108,7 +114,7 @@ export function Autenticacao({ modo }) {
               <span className="rg-form-rotulo">Confirmar senha</span>
               <span className="rg-form-entrada rg-form-senha">
                 <IconeSenha /><input name="confirmacaoSenha" type={confirmacaoSenhaVisivel ? 'text' : 'password'} autoComplete="new-password" placeholder="Confirmar senha" />
-                <button type="button" onClick={() => setConfirmacaoSenhaVisivel((visivel) => !visivel)} aria-label={confirmacaoSenhaVisivel ? 'Ocultar senha' : 'Mostrar senha'}>{confirmacaoSenhaVisivel ? '◉' : '◌'}</button>
+                <button type="button" onClick={() => setConfirmacaoSenhaVisivel((visivel) => !visivel)} aria-label={confirmacaoSenhaVisivel ? 'Ocultar senha' : 'Mostrar senha'}><IconeOlho fechado={!confirmacaoSenhaVisivel} /></button>
               </span>
               <MensagemCampo mensagem={errosCampos.confirmacaoSenha?.[0]} />
             </label>
