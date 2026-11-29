@@ -37,7 +37,7 @@ export function Sobre() {
           <h1 id="sobre-titulo">Jogos que atravessam gerações</h1>
           <p>A RetroGames é uma loja especializada em jogos retrô usados, dedicada a preservar títulos clássicos de consoles que marcaram gerações. Cada item cadastrado traz plataforma, gêneros, ano de lançamento e condição real de conservação.</p>
           <p>Mais do que uma loja, somos apaixonados por jogos que fizeram história e acreditamos na importância de manter viva a cultura gamer retrô.</p>
-          <Link to="/" className="rg-sobre-botao rg-btn-primary"><img className="rg-sobre-botao-icone" src={iconeControleCatalogo} alt="" aria-hidden="true" /> Explorar catálogo <IconeSeta /></Link>
+          <Link to="/contato" className="rg-sobre-botao rg-btn-primary"><img className="rg-sobre-botao-icone" src={iconeControleCatalogo} alt="" aria-hidden="true" /> Entre em contato <IconeSeta /></Link>
         </div>
         <figure className="rg-sobre-imagem rg-sobre-imagem--hero"><img src={imagemHero} alt="Televisão retrô com um jogo clássico e controles" /></figure>
       </section>

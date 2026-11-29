@@ -4912,3 +4912,153 @@
   .rg-admin-jogos-filtros { grid-template-columns: 1fr; gap: .75rem; }
   .rg-admin-jogos-rodape { align-items: flex-start; flex-direction: column; }
 }
+
+/* ===== Página de contato ===== */
+.rg-contato {
+  width: min(100% - 2rem, 68rem);
+  margin: 0 auto;
+  padding: clamp(1.7rem, 4vw, 3.2rem) 0 3rem;
+  color: var(--rg-text-primary);
+}
+
+.rg-contato-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(23rem, 1.18fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.6rem);
+  padding: 1rem 0 2.2rem;
+}
+
+.rg-contato-etiqueta {
+  margin: 0 0 .45rem;
+  color: var(--rg-purple-bright);
+  font-family: var(--rg-font-display);
+  font-size: .68rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.rg-contato-hero h1,
+.rg-contato-duvidas h2,
+.rg-contato-mensagem h2 {
+  margin: 0;
+  color: var(--rg-text-primary);
+  font-family: 'Bebas Neue', var(--rg-font-display), sans-serif;
+  font-size: clamp(3.25rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: .92;
+  text-transform: uppercase;
+}
+
+.rg-contato-hero-texto {
+  max-width: 31rem;
+  margin: 1rem 0 1.55rem;
+  color: var(--rg-text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.rg-contato-cta,
+.rg-contato-enviar {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .7rem 1.15rem;
+  border: 1px solid rgba(255, 210, 63, .9);
+  border-radius: 8px;
+  color: #100d17;
+  font-size: .88rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: filter .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.rg-contato-cta svg,
+.rg-contato-enviar svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.9; }
+.rg-contato-cta:hover,
+.rg-contato-enviar:hover,
+.rg-contato-cta:focus-visible,
+.rg-contato-enviar:focus-visible { color: #100d17; filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 0 18px rgba(251, 191, 36, .2); }
+
+.rg-contato-imagem { margin: 0; overflow: hidden; border: 2px solid rgba(167, 75, 255, .78); border-radius: 14px; background: var(--rg-bg-surface); box-shadow: 0 0 22px rgba(109, 40, 217, .13); }
+.rg-contato-imagem img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .25, 1), filter .5s ease; }
+.rg-contato-imagem:hover img { transform: scale(1.035); filter: saturate(1.08); }
+.rg-contato-imagem--hero { aspect-ratio: 2.01 / 1; }
+.rg-contato-imagem--duvidas { aspect-ratio: 1.47 / 1; }
+
+.rg-contato-secao { border-top: 2px solid rgba(194, 83, 255, .75); }
+.rg-contato-canais { padding: 1.65rem 0 1.8rem; }
+.rg-contato-secao-titulo { margin: 0 0 .8rem; color: var(--rg-purple-bright); font-size: 1.05rem; font-weight: 750; letter-spacing: .03em; text-transform: uppercase; }
+.rg-contato-canais-grade { display: grid; grid-template-columns: 1.12fr 1fr 1fr; gap: 1.2rem; }
+.rg-contato-canal { position: relative; display: grid; grid-template-columns: 3.05rem 1fr; column-gap: .9rem; min-height: 8rem; align-items: start; padding: .9rem 1rem; border: 1px solid rgba(139, 92, 246, .64); border-radius: 12px; background: rgba(18, 15, 34, .77); transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.rg-contato-canal:not(.rg-contato-canal--email) { align-items: center; }
+.rg-contato-canal:hover { border-color: var(--rg-purple-bright); background: rgba(31, 19, 53, .9); transform: translateY(-3px); }
+.rg-contato-canal-icone { display: grid; width: 3.05rem; height: 3.05rem; place-items: center; border-radius: 50%; background: rgba(109, 40, 217, .27); color: var(--rg-purple-bright); }
+.rg-contato-canal-icone svg { width: 1.55rem; height: 1.55rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.rg-contato-canal h3 { margin: .1rem 0 .35rem; color: var(--rg-text-primary); font-size: 1rem; font-weight: 750; }
+.rg-contato-canal p { margin: 0; color: var(--rg-text-secondary); font-size: .86rem; line-height: 1.45; }
+.rg-contato-email { grid-column: 1 / -1; display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .55rem; margin-top: .7rem; padding: .43rem .6rem .43rem .72rem; border: 1px solid rgba(139, 92, 246, .75); border-radius: 7px; background: rgba(8, 7, 18, .55); color: var(--rg-text-primary); font: inherit; font-size: .77rem; text-align: left; cursor: pointer; }
+.rg-contato-email:hover { border-color: var(--rg-violet); color: var(--rg-violet); }
+.rg-contato-email svg { width: 1rem; height: 1rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+
+.rg-contato-duvidas { display: grid; grid-template-columns: minmax(17rem, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(2rem, 5vw, 4.2rem); padding: 1.8rem 0 2.1rem; }
+.rg-contato-duvidas-conteudo { min-width: 0; }
+.rg-contato-duvidas h2, .rg-contato-mensagem h2 { font-size: clamp(2.7rem, 5vw, 4.05rem); }
+.rg-contato-faq-lista { display: grid; margin-top: 1rem; border-top: 1px solid rgba(139, 92, 246, .36); }
+.rg-contato-faq-item { border-bottom: 1px solid rgba(139, 92, 246, .36); }
+.rg-contato-faq-pergunta { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 1.25rem; width: 100%; min-height: 3.2rem; align-items: center; gap: .75rem; padding: .45rem .15rem .45rem .25rem; border: 0; background: transparent; color: var(--rg-text-primary); font: inherit; font-size: .87rem; text-align: left; cursor: pointer; }
+.rg-contato-faq-pergunta:hover, .rg-contato-faq-pergunta:focus-visible { color: var(--rg-violet); }
+.rg-contato-faq-pergunta:focus-visible { outline: 2px solid var(--rg-purple-bright); outline-offset: -2px; }
+.rg-contato-faq-pergunta > svg { width: 1.12rem; height: 1.12rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; transition: transform .24s ease; }
+.rg-contato-faq-item--aberto .rg-contato-faq-pergunta > svg { transform: rotate(90deg); }
+.rg-contato-faq-icone { display: grid; width: 1.9rem; height: 1.9rem; place-items: center; color: var(--rg-purple-bright); }
+.rg-contato-faq-icone svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65; }
+.rg-contato-faq-resposta { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }
+.rg-contato-faq-resposta > p { min-height: 0; overflow: hidden; margin: 0; padding: 0 2.75rem 0 3rem; color: var(--rg-text-secondary); font-size: .83rem; line-height: 1.5; opacity: 0; transform: translateY(-.25rem); transition: opacity .2s ease, transform .25s ease, padding-bottom .3s ease; }
+.rg-contato-faq-item--aberto .rg-contato-faq-resposta { grid-template-rows: 1fr; }
+.rg-contato-faq-item--aberto .rg-contato-faq-resposta > p { padding-bottom: .8rem; opacity: 1; transform: translateY(0); }
+
+.rg-contato-mensagem { display: grid; grid-template-columns: minmax(18rem, .95fr) minmax(25rem, 1.05fr); align-items: center; gap: clamp(2.2rem, 6vw, 5.5rem); padding: 2rem 0 2.7rem; }
+.rg-contato-mensagem-intro > p:not(.rg-contato-etiqueta) { max-width: 28rem; margin: .9rem 0 0; color: var(--rg-text-secondary); font-size: .98rem; line-height: 1.55; }
+.rg-contato-formulario { padding: 1rem; border: 1px solid rgba(167, 75, 255, .78); border-radius: 13px; background: rgba(18, 15, 34, .76); box-shadow: 0 0 22px rgba(109, 40, 217, .1); }
+.rg-contato-formulario form { display: grid; gap: .7rem; }
+.rg-contato-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.rg-contato-formulario label { display: grid; gap: .32rem; color: var(--rg-text-primary); font-size: .76rem; font-weight: 700; }
+.rg-contato-formulario input, .rg-contato-formulario select, .rg-contato-formulario textarea { width: 100%; border: 1px solid rgba(139, 92, 246, .62); border-radius: 7px; background: rgba(7, 7, 17, .84); color: var(--rg-text-primary); font: inherit; font-size: .82rem; font-weight: 400; outline: none; }
+.rg-contato-formulario input, .rg-contato-formulario select { min-height: 2.35rem; padding: .52rem .65rem; }
+.rg-contato-formulario textarea { min-height: 6rem; padding: .65rem; resize: vertical; }
+.rg-contato-formulario select { appearance: auto; }
+.rg-contato-formulario input:focus, .rg-contato-formulario select:focus, .rg-contato-formulario textarea:focus { border-color: var(--rg-purple-bright); box-shadow: 0 0 0 3px rgba(139, 92, 246, .16); }
+.rg-contato-formulario input[readonly] { color: var(--rg-text-secondary); }
+.rg-contato-enviar { width: 100%; min-height: 2.65rem; border-color: var(--rg-yellow); background: var(--rg-yellow); font-size: .86rem; cursor: pointer; }
+.rg-contato-enviar:disabled { cursor: wait; opacity: .65; }
+.rg-contato-enviar svg { width: 1rem; height: 1rem; }
+.rg-contato-login { display: grid; min-height: 12rem; align-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; text-align: center; }
+.rg-contato-login p { margin: 0; color: var(--rg-text-secondary); line-height: 1.5; }
+.rg-contato-login .rg-contato-enviar { width: auto; min-width: 9rem; }
+
+@media (max-width: 900px) {
+  .rg-contato-hero { grid-template-columns: 1fr; }
+  .rg-contato-hero-conteudo { max-width: 38rem; }
+  .rg-contato-imagem--hero { max-width: 42rem; }
+  .rg-contato-canais-grade { grid-template-columns: 1fr 1fr; }
+  .rg-contato-canal--email { grid-column: span 2; }
+}
+
+@media (max-width: 680px) {
+  .rg-contato { width: min(100% - 1.2rem, 42rem); padding-top: 1.1rem; }
+  .rg-contato-hero { gap: 1.5rem; padding-bottom: 1.55rem; }
+  .rg-contato-hero h1 { font-size: clamp(3.1rem, 16vw, 4.3rem); }
+  .rg-contato-canais-grade, .rg-contato-duvidas, .rg-contato-mensagem { grid-template-columns: 1fr; }
+  .rg-contato-canal--email { grid-column: auto; }
+  .rg-contato-duvidas, .rg-contato-mensagem { gap: 1.4rem; }
+  .rg-contato-imagem--duvidas { max-width: 24rem; }
+  .rg-contato-form-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-contato-imagem img, .rg-contato-canal, .rg-contato-cta, .rg-contato-enviar, .rg-contato-faq-pergunta > svg, .rg-contato-faq-resposta, .rg-contato-faq-resposta > p { transition: none; }
+}
