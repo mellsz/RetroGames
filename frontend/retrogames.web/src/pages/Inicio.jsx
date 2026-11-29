@@ -5,6 +5,7 @@ import { obterErrosDosCampos, obterMensagemErro } from '../api/erros'
 import fundoHero from '../assets/arcade/background-hero-inicio.png'
 import { IconeCarrinho } from '../components/IconesNavbar'
 import { useAutenticacao } from '../contexts/AutenticacaoContext'
+import { useCarrinho } from '../contexts/CarrinhoContext'
 import { formatarPreco } from '../lib/formato'
 
 const TAMANHO_LOTE = 50
@@ -360,6 +361,7 @@ function resetarInclinacaoBeneficio(event) {
 
 export function Inicio() {
   const { usuario, estaAutenticado } = useAutenticacao()
+  const { adicionar } = useCarrinho()
   const [destaques, setDestaques] = useState(DESTAQUES_LOCAIS)
   const [novidades, setNovidades] = useState(NOVIDADES_LOCAIS)
   const [tesouros, setTesouros] = useState(TESOUROS_LOCAIS)
@@ -563,6 +565,7 @@ export function Inicio() {
               type="button"
               className="rg-inicio-destaque-botao"
               disabled={jogoEmDestaque.estoque <= 0}
+              onClick={() => adicionar(jogoEmDestaque)}
             >
               {jogoEmDestaque.estoque <= 0 ? 'Esgotado' : 'Adicionar ao carrinho'}
               <IconeCarrinho />
