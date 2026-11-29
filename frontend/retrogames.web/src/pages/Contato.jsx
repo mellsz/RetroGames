@@ -69,6 +69,13 @@ const PERGUNTAS_CONTATO = [
   },
 ]
 
+const ASSUNTOS_CONTATO = [
+  'Dúvida sobre um jogo',
+  'Pedido e entrega',
+  'Disponibilidade de título',
+  'Outro assunto',
+]
+
 export function Contato() {
   const { usuario, estaAutenticado } = useAutenticacao()
   const [perguntasAbertas, setPerguntasAbertas] = useState({})
@@ -101,6 +108,11 @@ export function Contato() {
 
   function alternarPergunta(pergunta) {
     setPerguntasAbertas((atuais) => ({ ...atuais, [pergunta]: !atuais[pergunta] }))
+  }
+
+  function selecionarAssunto(evento, novoAssunto) {
+    setAssunto(novoAssunto)
+    evento.currentTarget.closest('details')?.removeAttribute('open')
   }
 
   return (
@@ -179,7 +191,20 @@ export function Contato() {
                 <label><span>Nome</span><input type="text" value={usuario?.nome ?? ''} readOnly /></label>
                 <label><span>E-mail</span><input type="email" value={usuario?.email ?? ''} readOnly /></label>
               </div>
-              <label><span>Assunto</span><select value={assunto} onChange={(evento) => setAssunto(evento.target.value)}><option>Dúvida sobre um jogo</option><option>Pedido e entrega</option><option>Disponibilidade de título</option><option>Outro assunto</option></select></label>
+              <label>
+                <span>Assunto</span>
+                <details className="rg-seletor-personalizado rg-contato-assunto">
+                  <summary id="contato-assunto" aria-label="Selecionar assunto">
+                    <span>{assunto}</span>
+                    <span className="rg-seletor-seta" aria-hidden="true" />
+                  </summary>
+                  <div className="rg-seletor-opcoes" role="listbox" aria-label="Assuntos">
+                    {ASSUNTOS_CONTATO.map((opcao) => (
+                      <button key={opcao} type="button" role="option" aria-selected={assunto === opcao} onClick={(evento) => selecionarAssunto(evento, opcao)}>{opcao}</button>
+                    ))}
+                  </div>
+                </details>
+              </label>
               <label><span>Mensagem</span><textarea value={mensagem} onChange={(evento) => setMensagem(evento.target.value)} rows="4" placeholder="Descreva sua dúvida ou solicitação..." required /></label>
               {erro && <p className="rg-form-alerta" role="alert">{erro}</p>}
               {sucesso && <p className="rg-form-sucesso" role="status">{sucesso}</p>}

@@ -16,6 +16,7 @@ export function Layout({ aoAbrirIntro }) {
   const [searchParams] = useSearchParams()
   const buscaAtual = searchParams.get('busca') ?? ''
   const estaNoCatalogo = localizacao.pathname === '/'
+  const estaNaAreaAdministrativa = localizacao.pathname === '/admin' || localizacao.pathname.startsWith('/admin/')
   const { usuario, estaAutenticado, ehAdministrador, sair } = useAutenticacao()
   const { totalItens } = useCarrinho()
 
@@ -188,10 +189,10 @@ export function Layout({ aoAbrirIntro }) {
 
   return (
     <div className="rg-app-shell">
-      <header className={`rg-navbar-wrapper ${estaNoCatalogo ? 'rg-navbar-wrapper--catalogo' : ''} ${faixaOculta ? 'rg-navbar-wrapper--faixa-oculta' : ''}`}>
-        <div className="rg-faixa-anuncio">
+      <header className={`rg-navbar-wrapper ${estaNoCatalogo ? 'rg-navbar-wrapper--catalogo' : ''} ${estaNaAreaAdministrativa ? 'rg-navbar-wrapper--administrativo' : ''} ${faixaOculta && !estaNaAreaAdministrativa ? 'rg-navbar-wrapper--faixa-oculta' : ''}`}>
+        {!estaNaAreaAdministrativa && <div className="rg-faixa-anuncio">
           <span>Frete grátis acima de R$ 200 · aproveite nossos cupons e ofertas</span>
-        </div>
+        </div>}
         <nav className="navbar navbar-expand-lg rg-navbar" aria-label="Navegação principal">
           <div className="container rg-navbar-inner">
             <Link to="/inicio" className="rg-brand navbar-brand" onClick={fecharMenus}>

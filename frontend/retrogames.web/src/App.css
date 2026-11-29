@@ -5041,7 +5041,7 @@
 .rg-admin-dashboard {
   width: min(100% - 2rem, 92rem);
   margin: 0 auto;
-  padding: clamp(2.6rem, 6vw, 5rem) 0 3.5rem;
+  padding: clamp(2rem, 3vw, 3.5rem) 0 3.5rem;
 }
 .rg-admin-dashboard-cabecalho { position: relative; display: flex; justify-content: space-between; gap: 2rem; align-items: flex-end; margin-bottom: 2.4rem; }
 .rg-admin-dashboard-cabecalho .rg-admin-etiqueta { margin-bottom: 0; font-size: .78rem; letter-spacing: .02em; }
@@ -5102,7 +5102,7 @@
 .rg-admin-dashboard-atividade-item--plataforma .rg-admin-dashboard-atividade-item-icone { border-color: rgba(34, 211, 238, .7); background: rgba(34, 211, 238, .1); }
 .rg-admin-dashboard-atividade-item--plataforma .rg-admin-dashboard-atividade-item-icone img { filter: hue-rotate(295deg) saturate(1.2); }
 .rg-admin-dashboard-atividade-item--pedido .rg-admin-dashboard-atividade-item-icone { border-color: rgba(68, 218, 158, .75); background: rgba(68, 218, 158, .1); }
-.rg-admin-dashboard-atividade-item--pedido .rg-admin-dashboard-atividade-item-icone img { filter: hue-rotate(80deg) saturate(1.25); }
+.rg-admin-dashboard-atividade-item--pedido .rg-admin-dashboard-atividade-item-icone img { filter: hue-rotate(255deg) saturate(1.25); }
 .rg-admin-dashboard-atividade-item strong, .rg-admin-dashboard-atividade-item p { display: block; }
 .rg-admin-dashboard-atividade-item strong { color: var(--rg-text-primary); font-size: .9rem; }
 .rg-admin-dashboard-atividade-item p { overflow: hidden; margin: .25rem 0 0; color: var(--rg-text-secondary); font-size: .8rem; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
@@ -5287,6 +5287,34 @@
 .rg-contato-formulario select { appearance: auto; }
 .rg-contato-formulario input:focus, .rg-contato-formulario select:focus, .rg-contato-formulario textarea:focus { border-color: var(--rg-purple-bright); box-shadow: 0 0 0 3px rgba(139, 92, 246, .16); }
 .rg-contato-formulario input[readonly] { color: var(--rg-text-secondary); }
+.rg-contato-assunto { width: 100%; }
+.rg-contato-assunto summary {
+  min-height: 2.35rem;
+  border-color: rgba(255, 255, 255, .1);
+  border-radius: 7px;
+  background: #0d0f17;
+  padding: .52rem .65rem;
+  font-size: .82rem;
+}
+.rg-contato-assunto summary:hover,
+.rg-contato-assunto[open] summary {
+  border-color: rgba(168, 85, 247, .68);
+  background: #15131e;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, .1);
+}
+.rg-contato-assunto .rg-seletor-opcoes {
+  z-index: 10;
+  border-color: rgba(255, 255, 255, .1);
+  background: #161821;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .48);
+}
+.rg-contato-assunto .rg-seletor-opcoes button { color: #d5d7df; }
+.rg-contato-assunto .rg-seletor-opcoes button:hover,
+.rg-contato-assunto .rg-seletor-opcoes button:focus-visible,
+.rg-contato-assunto .rg-seletor-opcoes button[aria-selected='true'] {
+  background: rgba(109, 40, 217, .28);
+  color: #fff;
+}
 .rg-contato-enviar { width: 100%; min-height: 2.65rem; border-color: var(--rg-yellow); background: var(--rg-yellow); font-size: .86rem; cursor: pointer; }
 .rg-contato-enviar:disabled { cursor: wait; opacity: .65; }
 .rg-contato-enviar svg { width: 1rem; height: 1rem; }
