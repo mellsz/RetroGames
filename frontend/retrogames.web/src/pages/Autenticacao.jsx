@@ -42,7 +42,7 @@ export function Autenticacao({ modo }) {
   function destinoAposAutenticacao(usuario) {
     const voltarPara = parametros.get('voltarPara')
     if (voltarPara?.startsWith('/') && !voltarPara.startsWith('//')) return voltarPara
-    return usuario.perfil === 'Administrador' ? '/admin' : '/inicio'
+    return usuario.perfil === 'Administrador' ? '/admin' : '/'
   }
 
   async function aoEnviar(evento) {
