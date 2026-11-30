@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import './App.css'
 import { IntroArcade } from './components/IntroArcade'
@@ -29,10 +29,23 @@ function App() {
     return !jaViuIntro && entradaInicialCatalogo
   })
 
+  useEffect(() => {
+    // Aguarda a troca efetiva de rota antes de desmontar a intro. Isso evita
+    // que a rota raiz tenha um render intermediário do catálogo.
+    if (introAberta && location.pathname !== '/') {
+      setIntroAberta(false)
+    }
+  }, [introAberta, location.pathname])
+
   function fecharIntro() {
     sessionStorage.setItem('rg_intro_vista', '1')
+    // Troca a rota antes de desmontar a intro para que o catálogo da rota raiz
+    // nunca apareça durante o fechamento da animação CRT.
+    if (location.pathname === '/') {
+      navegar('/inicio', { replace: true })
+      return
+    }
     setIntroAberta(false)
-    if (location.pathname === '/') navegar('/inicio', { replace: true })
   }
 
   function abrirIntro() {
@@ -45,7 +58,7 @@ function App() {
 
       <Routes>
         <Route element={<Layout aoAbrirIntro={abrirIntro} />}>
-          <Route path="/" element={<Catalogo />} />
+          <Route path="/" element={introAberta ? <Inicio aoAbrirIntro={abrirIntro} /> : <Catalogo />} />
           <Route path="/inicio" element={<Inicio aoAbrirIntro={abrirIntro} />} />
           <Route path="/sobre" element={<Sobre />} />
           <Route path="/contato" element={<Contato />} />
