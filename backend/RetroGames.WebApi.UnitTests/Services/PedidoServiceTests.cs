@@ -95,12 +95,13 @@ public sealed class PedidoServiceTests
         _pedidos.Setup(r => r.InserirAsync(It.IsAny<Pedido>())).ReturnsAsync(42);
         var resultado = await CriarService().CriarAsync([new ItemCompra(3, 2)]);
         Assert.Equal(42, resultado.Pedido.Id);
-        Assert.Equal(100m, resultado.Pedido.Total);
+        Assert.Equal(8m, resultado.Pedido.Frete);
+        Assert.Equal(108m, resultado.Pedido.Total);
         Assert.Equal(1, resultado.Pedido.IdSituacao);
         Assert.Equal(7, resultado.Pedido.IdUsuario);
         Assert.Equal(50m, Assert.Single(resultado.Itens).Item.ValorUnitario);
         _jogos.Verify(r => r.BaixarEstoqueSeDisponivelAsync(3, 2), Times.Once);
-        _pedidos.Verify(r => r.InserirAsync(It.Is<Pedido>(p => p.Total == 100m)), Times.Once);
+        _pedidos.Verify(r => r.InserirAsync(It.Is<Pedido>(p => p.Frete == 8m && p.Total == 108m)), Times.Once);
         _itens.Verify(r => r.InserirAsync(It.Is<ItemPedido>(i => i.IdPedido == 42 && i.IdJogo == 3 && i.Quantidade == 2 && i.ValorUnitario == 50m)), Times.Once);
     }
 
@@ -112,6 +113,21 @@ public sealed class PedidoServiceTests
         var erro = await Assert.ThrowsAsync<BusinessRuleException>(() => CriarService().CriarAsync([new ItemCompra(3, 2)]));
         Assert.Equal(111, erro.Erro.Code);
         _pedidos.Verify(r => r.InserirAsync(It.IsAny<Pedido>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CompraNoLimiteDoFreteGratis_NaoAdicionaFrete()
+    {
+        var jogo = JogoValido();
+        jogo.Preco = 100m;
+        _jogos.Setup(r => r.BuscarPorIdAsync(3)).ReturnsAsync(jogo);
+        _jogos.Setup(r => r.BaixarEstoqueSeDisponivelAsync(3, 2)).ReturnsAsync(true);
+        _pedidos.Setup(r => r.InserirAsync(It.IsAny<Pedido>())).ReturnsAsync(42);
+
+        var resultado = await CriarService().CriarAsync([new ItemCompra(3, 2)]);
+
+        Assert.Equal(0m, resultado.Pedido.Frete);
+        Assert.Equal(200m, resultado.Pedido.Total);
     }
 
     [Fact]

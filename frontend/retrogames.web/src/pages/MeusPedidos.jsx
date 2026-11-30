@@ -139,8 +139,8 @@ export function MeusPedidos() {
         const StatusIcone = visual.icone
         const itens = pedido.itens || []
         const aberto = pedidoAberto === pedido.id
-        const frete = pedido.total > 200 ? 0 : 8
-        const totalComFrete = pedido.total + frete
+        const frete = Number(pedido.frete ?? 0)
+        const subtotal = Number(pedido.total) - frete
         return <article key={pedido.id} className={`rg-pedido-card rg-meus-pedido-card${aberto ? ' rg-meus-pedido-card--aberto' : ''}`} role="button" tabIndex="0" aria-expanded={aberto} onClick={() => setPedidoAberto((atual) => atual === pedido.id ? null : pedido.id)} onKeyDown={(evento) => { if (evento.key === 'Enter' || evento.key === ' ') { evento.preventDefault(); setPedidoAberto((atual) => atual === pedido.id ? null : pedido.id) } }}>
           <div className="rg-meus-pedido-cabecalho-card">
             <div className="rg-meus-pedido-identificacao"><strong>Pedido #{pedido.id}</strong><time dateTime={pedido.dataPedido}><IconeCalendario />{dataPedido(pedido.dataPedido).toLocaleDateString('pt-BR')}</time></div>
@@ -157,7 +157,7 @@ export function MeusPedidos() {
               <div className="rg-meus-pedido-detalhes-lista">
                 {itens.map((item) => <div className="rg-meus-pedido-detalhe-item" key={item.idJogo}><span>{item.nomeJogo}</span><span>{item.quantidade} × {formatarPreco(item.valorUnitario)}</span><strong>{formatarPreco(item.subtotal ?? item.valorUnitario * item.quantidade)}</strong></div>)}
               </div>
-              <div className="rg-meus-pedido-detalhes-total"><span>Subtotal</span><strong>{formatarPreco(pedido.total)}</strong><span>Frete</span><strong className={frete === 0 ? 'rg-meus-pedido-frete-gratis' : ''}>{frete === 0 ? 'Frete grátis' : formatarPreco(frete)}</strong><b>Total</b><b>{formatarPreco(totalComFrete)}</b></div>
+              <div className="rg-meus-pedido-detalhes-total"><span>Subtotal</span><strong>{formatarPreco(subtotal)}</strong><span>Frete</span><strong className={frete === 0 ? 'rg-meus-pedido-frete-gratis' : ''}>{frete === 0 ? 'Frete grátis' : formatarPreco(frete)}</strong><b>Total</b><b>{formatarPreco(pedido.total)}</b></div>
               {pedido.idSituacao === 1 && <button type="button" className="rg-meus-pedido-cancelar rg-meus-pedido-cancelar-detalhe" onClick={() => cancelar(pedido)} disabled={cancelando === pedido.id}>{cancelando === pedido.id ? 'Cancelando...' : 'Cancelar pedido'}</button>}
             </div>
           </div>

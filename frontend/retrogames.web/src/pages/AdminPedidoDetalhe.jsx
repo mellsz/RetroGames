@@ -26,11 +26,28 @@ function normalizarNome(valor = '') {
 
 function obterCapaLocal(nome) {
   const nomeNormalizado = normalizarNome(nome)
+  if (!nomeNormalizado) return undefined
+
   const capasExatas = {
+    [normalizarNome('Adventure')]: 'Adventure_Atari.jpg',
     [normalizarNome('Castlevania: Symphony of the Night')]: 'Castlevania_Symphony_of_the_Night_Capa_playstation.jpg',
+    [normalizarNome('Chrono Trigger')]: 'Chrono_Trigger_SuperNintendo.jpg',
+    [normalizarNome('Final Fantasy VII')]: 'Final_Fantasy_VII_Playstation.jpg',
     [normalizarNome('Gran Turismo 2')]: 'GranTurismo2_Playstation.jpg',
+    [normalizarNome('Mario Kart 64')]: 'Mario_Kart_64_nintendo64.jpg',
+    [normalizarNome('Mega Man 2')]: 'Megaman2_box_Nintendo.jpg',
+    [normalizarNome('NiGHTS into Dreams')]: 'Nights_into_Dreams_capa_SegaSaturn.png',
     [normalizarNome('Phantasy Star IV')]: 'Phantasy_Star_EotM_cover_MegaDrive.jpg',
+    [normalizarNome('Pitfall!')]: 'Pitfall_Atari.jpg',
     [normalizarNome('Sonic the Hedgehog 2')]: 'Sonic_Megadrive.jpg',
+    [normalizarNome('Street Fighter II Turbo')]: 'Street_Fighter_II_Turbo_SuperNintendo.jpg',
+    [normalizarNome('Streets of Rage 2')]: 'Streets of Rage 2_Megadrive.jpg',
+    [normalizarNome('Super Mario 64')]: 'Super_Mario_64_front_nintendo64.jpg',
+    [normalizarNome('Super Mario Bros.')]: 'Super_Mario_Bros._box_nintendo.png',
+    [normalizarNome('Super Metroid')]: 'Super_Metroid_SuperNintendo.jpg',
+    [normalizarNome('Super Mario World')]: 'Super-Mario-World_SuperNintendo.jpg',
+    [normalizarNome('Superman')]: 'Superman_Atari_2600_capa.jpg',
+    [normalizarNome('Tekken 3')]: 'Tekken_3_capa_playstation.png',
     [normalizarNome('River Raid')]: 'River_Raid_Atari2600.jpg',
     [normalizarNome('The Legend of Zelda Ocarina of Time')]: 'The_Legend_of_Zelda_nintendo64.jpg',
   }
@@ -215,7 +232,7 @@ export function AdminPedidoDetalhe() {
           </section>
           <section className="rg-admin-pedido-detalhe-card">
             <h2><img src={iconeCamadas} alt="" aria-hidden="true" />Resumo do pedido</h2>
-            <dl><div><dt>Subtotal:</dt><dd>{formatarPreco(subtotal)}</dd></div><div className="rg-admin-pedido-detalhe-total"><dt>Total:</dt><dd>{formatarPreco(pedido.total)}</dd></div><div><dt>Situação:</dt><dd><em className={`rg-admin-pedido-detalhe-status rg-admin-pedido-detalhe-status--${classeSituacao(pedido.idSituacao)}`}><i aria-hidden="true" />{situacaoAtual}</em></dd></div><div><dt>Data:</dt><dd>{formatarDataHora(pedido.dataPedido)}</dd></div></dl>
+            <dl><div><dt>Subtotal:</dt><dd>{formatarPreco(subtotal)}</dd></div><div><dt>Frete:</dt><dd>{Number(pedido.frete ?? 0) === 0 ? 'Frete grátis' : formatarPreco(pedido.frete)}</dd></div><div className="rg-admin-pedido-detalhe-total"><dt>Total:</dt><dd>{formatarPreco(pedido.total)}</dd></div><div><dt>Situação:</dt><dd><em className={`rg-admin-pedido-detalhe-status rg-admin-pedido-detalhe-status--${classeSituacao(pedido.idSituacao)}`}><i aria-hidden="true" />{situacaoAtual}</em></dd></div><div><dt>Data:</dt><dd>{formatarDataHora(pedido.dataPedido)}</dd></div></dl>
           </section>
         </aside>
       </div>

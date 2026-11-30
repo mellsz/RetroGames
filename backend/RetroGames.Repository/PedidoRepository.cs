@@ -5,18 +5,19 @@ namespace RetroGames.Repository;
 
 public sealed class PedidoRepository(RepositoryConfig config) : RepositoryBase(config), IPedidoRepository
 {
-    private const string Colunas = "co_seq_pedido, dt_pedido, vl_total, co_usuario, co_situacao_pedido";
+    private const string Colunas = "co_seq_pedido, dt_pedido, vl_total, vl_frete, co_usuario, co_situacao_pedido";
 
     public async Task<int> InserirAsync(Pedido pedido)
     {
         const string sql = """
-            INSERT INTO tb_pedido (dt_pedido, vl_total, co_usuario, co_situacao_pedido)
-            VALUES (@data, @total, @usuario, @situacao);
+            INSERT INTO tb_pedido (dt_pedido, vl_total, vl_frete, co_usuario, co_situacao_pedido)
+            VALUES (@data, @total, @frete, @usuario, @situacao);
             """;
         await using var conexao = await AbrirConexaoAsync();
         await using var comando = CriarComando(conexao, sql);
         AdicionarParametro(comando, "@data", pedido.DataPedido);
         AdicionarParametro(comando, "@total", pedido.Total);
+        AdicionarParametro(comando, "@frete", pedido.Frete);
         AdicionarParametro(comando, "@usuario", pedido.IdUsuario);
         AdicionarParametro(comando, "@situacao", pedido.IdSituacao);
         await ExecutarGravacaoAsync(comando);
@@ -86,6 +87,7 @@ public sealed class PedidoRepository(RepositoryConfig config) : RepositoryBase(c
         Id = leitor.GetInt32("co_seq_pedido"),
         DataPedido = leitor.GetDateTime("dt_pedido"),
         Total = leitor.GetDecimal("vl_total"),
+        Frete = leitor.GetDecimal("vl_frete"),
         IdUsuario = leitor.GetInt32("co_usuario"),
         IdSituacao = leitor.GetInt32("co_situacao_pedido"),
     };

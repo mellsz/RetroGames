@@ -73,6 +73,7 @@ public sealed class PedidoController(IPedidoService service) : ControllerBase
         Id = detalhe.Pedido.Id,
         DataPedido = detalhe.Pedido.DataPedido,
         Total = detalhe.Pedido.Total,
+        Frete = detalhe.Pedido.Frete,
         IdUsuario = detalhe.Pedido.IdUsuario,
         NomeCliente = detalhe.NomeCliente,
         EmailCliente = detalhe.EmailCliente,

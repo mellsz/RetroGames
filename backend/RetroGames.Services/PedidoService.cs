@@ -38,12 +38,15 @@ public sealed class PedidoService(IRepositorySet repositorios, IUsuarioAtualServ
                 throw new BusinessRuleException(BusinessErrors.ESTOQUE_INSUFICIENTE);
         }
 
+        var subtotal = jogos.Sum(par => par.Jogo.Preco * par.Quantidade);
+        var frete = subtotal < PedidoValores.LimiteFreteGratis ? PedidoValores.ValorFrete : 0m;
         var pedido = new Pedido
         {
             IdUsuario = idUsuario,
             IdSituacao = SituacaoPedidoIds.Pendente,
             DataPedido = DateTime.UtcNow,
-            Total = jogos.Sum(par => par.Jogo.Preco * par.Quantidade),
+            Frete = frete,
+            Total = subtotal + frete,
         };
         pedido.Id = await repositorios.Pedido.InserirAsync(pedido);
         var detalhes = new List<ItemPedidoDetalhe>();

@@ -31,6 +31,7 @@ public sealed class PedidoResponseApiModel
     public int Id { get; set; }
     public DateTime DataPedido { get; set; }
     public decimal Total { get; set; }
+    public decimal Frete { get; set; }
     public int IdUsuario { get; set; }
     public string NomeCliente { get; set; } = string.Empty;
     public string EmailCliente { get; set; } = string.Empty;

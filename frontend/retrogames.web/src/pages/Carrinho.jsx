@@ -110,7 +110,9 @@ export function Carrinho() {
   const [cupom, setCupom] = useState('')
   const [mensagemCupom, setMensagemCupom] = useState('')
   const total = itens.reduce((soma, item) => soma + (jogos[item.idJogo]?.preco ?? 0) * item.quantidade, 0)
-  const freteGratis = total > 200
+  const frete = total < 200 ? 8 : 0
+  const freteGratis = frete === 0
+  const totalComFrete = total + frete
   const haProblema = itens.some((item) => !jogos[item.idJogo] || jogos[item.idJogo].estoque < item.quantidade)
   const totalItens = itens.reduce((soma, item) => soma + item.quantidade, 0)
   const destinoFinalizacao = estaAutenticado
@@ -163,10 +165,10 @@ export function Carrinho() {
         <div className="rg-compras-resumo rg-carrinho-resumo">
           <h2>Resumo do pedido</h2>
           <div><span>Subtotal ({totalItens} {totalItens === 1 ? 'item' : 'itens'})</span><strong>{formatarPreco(total)}</strong></div>
-          <div><span>Frete</span><strong className={freteGratis ? 'rg-carrinho-frete' : 'rg-carrinho-frete--normal'}>{freteGratis ? 'Frete grátis' : 'Calculado na finalização'}</strong></div>
+          <div><span>Frete</span><strong className={freteGratis ? 'rg-carrinho-frete' : 'rg-carrinho-frete--normal'}>{freteGratis ? 'Frete grátis' : formatarPreco(frete)}</strong></div>
           <form className="rg-carrinho-cupom" onSubmit={aplicarCupom}><div className="rg-carrinho-cupom-input"><label htmlFor="cupom-carrinho"><IconeTag /><span className="visually-hidden">Cupom de desconto</span></label><input id="cupom-carrinho" value={cupom} onChange={(evento) => setCupom(evento.target.value)} placeholder="Cupom de desconto" /></div><button type="submit">Aplicar</button></form>
           {mensagemCupom && <small className="rg-carrinho-cupom-mensagem" role="status">{mensagemCupom}</small>}
-          <div className="rg-compras-total"><span>Total</span><strong>{formatarPreco(total)}</strong></div>
+          <div className="rg-compras-total"><span>Total</span><strong>{formatarPreco(totalComFrete)}</strong></div>
           <Link className={`rg-btn-primary rg-carrinho-finalizar ${haProblema ? 'rg-compras-desabilitado' : ''}`} aria-disabled={haProblema} to={haProblema ? '/carrinho' : destinoFinalizacao}>Finalizar compra</Link>
           {!estaAutenticado && !haProblema && <p className="rg-carrinho-login-aviso">Você será direcionado ao login para confirmar.</p>}
           <Link className="rg-carrinho-continuar" to="/">Continuar comprando</Link>
@@ -190,7 +192,7 @@ export function FinalizarPedido() {
   const [erro, setErro] = useState('')
   const valido = itens.length > 0 && itens.every((item) => jogos[item.idJogo]?.estoque >= item.quantidade)
   const total = itens.reduce((soma, item) => soma + (jogos[item.idJogo]?.preco ?? 0) * item.quantidade, 0)
-  const frete = total > 200 ? 0 : 8
+  const frete = total < 200 ? 8 : 0
   const totalComFrete = total + frete
 
   async function confirmar() {
