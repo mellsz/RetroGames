@@ -24,6 +24,12 @@ O sistema utiliza uma arquitetura cliente-servidor, com interface em React, API 
 
 ---
 
+## 📚 Documentação acadêmica
+
+Os artefatos formais da entrega — modelo de dados, histórias C01–C08, endpoints, regras de negócio, testes, responsividade e rastreabilidade da sprint — estão organizados em [docs/README.md](docs/README.md).
+
+---
+
 ## 🎮 Funcionalidades
 
 <table>
