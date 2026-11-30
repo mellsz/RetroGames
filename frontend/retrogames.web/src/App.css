@@ -5344,3 +5344,383 @@
 @media (prefers-reduced-motion: reduce) {
   .rg-contato-imagem img, .rg-contato-canal, .rg-contato-cta, .rg-contato-enviar, .rg-contato-faq-pergunta > svg, .rg-contato-faq-resposta, .rg-contato-faq-resposta > p { transition: none; }
 }
+
+/* ===== Ajustes responsivos finais =====
+   Estes overrides só entram em larguras de celular. A composição de desktop
+   permanece intocada; aqui apenas evitamos transbordamentos e damos espaço
+   suficiente para leitura e toque. */
+@media (max-width: 767.98px) {
+  html,
+  body,
+  #root {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .rg-app-shell,
+  .rg-main {
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .rg-navbar-inner {
+    width: 100%;
+    min-width: 0;
+    padding-inline: .75rem;
+  }
+
+  .rg-navbar-inner .navbar-brand {
+    min-width: 0;
+    margin-right: 0;
+  }
+
+  .rg-brand-logo {
+    max-width: min(11.5rem, 58vw);
+    height: auto;
+    max-height: 1.9rem;
+  }
+
+  .rg-navbar-toggler {
+    flex: 0 0 auto;
+  }
+
+  .rg-navbar-actions,
+  .rg-navbar-search,
+  .rg-navbar-search-input {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .rg-navbar-search {
+    width: 100%;
+  }
+
+  .rg-nav-popover {
+    width: min(17rem, calc(100vw - 1.5rem));
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  .rg-autenticacao {
+    width: 100%;
+    min-height: calc(100svh - 4rem);
+    margin-right: 0;
+    margin-left: 0;
+    padding: 2rem .75rem;
+    border-right: 0;
+    border-left: 0;
+  }
+
+  .rg-autenticacao-cartao {
+    width: min(100%, 29.5rem);
+    min-height: 0;
+    padding: 2rem 1rem 1.65rem;
+  }
+
+  .rg-autenticacao-icone {
+    width: 7rem;
+    height: 4.4rem;
+    margin-bottom: .8rem;
+  }
+
+  .rg-autenticacao-cartao h1 {
+    max-width: 100%;
+    font-size: clamp(1rem, 5vw, 1.3rem);
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  .rg-autenticacao-cartao > p {
+    max-width: 22rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .rg-autenticacao-opcoes {
+    flex-wrap: wrap;
+    row-gap: .45rem;
+  }
+
+  .rg-inicio-semana-cabecalho {
+    align-items: flex-start;
+    gap: .7rem;
+  }
+
+  .rg-inicio-ver-todos {
+    align-self: flex-start;
+  }
+
+  .rg-inicio-faq-titulo-linha {
+    grid-template-columns: minmax(0, auto) minmax(1.5rem, 1fr) minmax(0, auto);
+    white-space: normal;
+  }
+
+  .rg-inicio-faq-titulo-linha--moldura {
+    max-width: 100%;
+    margin-left: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .rg-catalogo-toolbar-acoes {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .rg-catalogo-toolbar-acoes > * {
+    min-width: 0;
+  }
+
+  .rg-ordenacao {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+
+  .rg-carrinho-cupom {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .rg-admin-pedido-detalhe-resumo > div > strong {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .rg-contato-faq-pergunta {
+    grid-template-columns: 1.8rem minmax(0, 1fr) 1.1rem;
+    gap: .55rem;
+    font-size: .84rem;
+  }
+
+  .rg-contato-formulario,
+  .rg-contato-canal {
+    min-width: 0;
+  }
+
+  /* Os cards do catálogo continuam em duas colunas no celular. O rodapé
+     precisa poder quebrar para que a ação nunca fique fora da viewport. */
+  .rg-card-jogo > .p-3 > .border-top {
+    flex-wrap: wrap;
+    row-gap: .55rem;
+  }
+
+  .rg-card-jogo > .p-3 > .border-top .rg-card-detalhes {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+    padding: .45rem .55rem;
+    font-size: .74rem;
+    white-space: normal;
+  }
+
+  .rg-card-capa > div:first-of-type {
+    min-width: 0;
+  }
+
+  .rg-card-capa > div:first-of-type .rg-badge-plataforma {
+    max-width: 58%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Os cards da seção de destaque da home possuem um rodapé próprio. Em
+     duas colunas, a ação passa para baixo do preço para não ser cortada. */
+  .rg-inicio-jogo-rodape {
+    flex-wrap: wrap;
+    row-gap: .55rem;
+  }
+
+  .rg-inicio-jogo-rodape .rg-inicio-jogo-detalhes {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: .45rem .55rem;
+    font-size: .74rem;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .rg-faixa-anuncio {
+    padding-inline: .45rem;
+    font-size: .44rem;
+    letter-spacing: 0;
+  }
+
+  .rg-navbar-inner {
+    padding-inline: .55rem;
+  }
+
+  .rg-navbar-icons {
+    gap: .25rem;
+  }
+
+  .rg-icon-btn {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .rg-autenticacao-cartao {
+    padding-right: .85rem;
+    padding-left: .85rem;
+  }
+
+  .rg-autenticacao-cartao > p {
+    max-width: 18rem;
+    font-size: .8rem;
+  }
+
+  .rg-autenticacao-enviar {
+    min-height: 3rem;
+  }
+
+  .rg-autenticacao-alternar {
+    font-size: .78rem;
+  }
+
+  .rg-carrinho-item {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .rg-carrinho-capa {
+    width: 4.5rem;
+    height: 5.5rem;
+  }
+
+  .rg-carrinho-item-info h2 {
+    font-size: 1.05rem;
+  }
+
+  .rg-finalizacao-progresso {
+    gap: 0;
+  }
+
+  .rg-finalizacao-etapa strong {
+    font-size: .6rem;
+  }
+
+  .rg-detalhe-relacionado-card {
+    grid-template-columns: 5rem minmax(0, 1fr) 2.2rem;
+  }
+
+  .rg-detalhe-relacionado-capa {
+    width: 5rem;
+    height: 6.2rem;
+  }
+
+  .rg-detalhe-relacionado-acao {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .rg-admin-dashboard-cabecalho h1 {
+    font-size: clamp(2.65rem, 14vw, 4rem);
+  }
+
+  .rg-admin-dashboard-card-icone {
+    width: 5.5rem;
+    min-width: 5.5rem;
+  }
+
+  .rg-admin-dashboard-cta {
+    width: 100%;
+    white-space: normal;
+  }
+
+  /* No resumo do pedido cada coluna fica estreita. Reduzimos apenas o
+     espaçamento interno e permitimos que o badge de situação se acomode. */
+  .rg-admin-pedido-detalhe-resumo > div {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    column-gap: .45rem;
+    padding: .7rem .65rem;
+  }
+
+  .rg-admin-pedido-detalhe-resumo-icone {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .rg-admin-pedido-detalhe-resumo > div > strong {
+    font-size: .96rem;
+  }
+
+  .rg-admin-pedido-detalhe-status {
+    max-width: 100%;
+    justify-content: center;
+    padding: .18rem .34rem;
+    font-size: .65rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* Intro arcade em telas verticais: preserva a leitura da composição sem
+   comprimir o cenário horizontal em um banner estreito. */
+@media (max-width: 640px) {
+  .rg-intro-overlay {
+    padding: .45rem .25rem;
+  }
+
+  .rg-intro-ceu {
+    scale: 1.16;
+    object-position: 20% 65%;
+  }
+
+  .rg-intro-topbar {
+    inset: 3.5% 4% auto;
+  }
+
+  .rg-intro-marca {
+    width: min(34%, 8.5rem);
+  }
+
+  .rg-intro-conteudo {
+    justify-content: center;
+    padding: 0 .55rem;
+    transform: translateY(-8%);
+  }
+
+  .rg-intro-sub {
+    font-size: clamp(.6rem, 2.4vw, 1.08rem);
+    letter-spacing: .1em;
+  }
+
+  .rg-intro-logo {
+    width: min(88%, 980px);
+    margin-top: 2%;
+  }
+
+  .rg-intro-coin {
+    margin-top: .2rem;
+    font-size: clamp(1.05rem, 6vw, 2.4rem);
+    letter-spacing: .06em;
+  }
+
+  .rg-intro-start-btn {
+    margin-top: 1.8%;
+    padding-inline: .55rem;
+    font-size: clamp(.52rem, 2.5vw, .9rem);
+  }
+
+  .rg-intro-badges {
+    gap: .45rem;
+    margin-top: 3%;
+  }
+
+  .rg-intro-badge {
+    padding: .3rem .5rem;
+    border-radius: 4px;
+    font-size: clamp(.45rem, 1.7vw, .7rem);
+  }
+
+  .rg-intro-rodape {
+    margin-top: 2.4%;
+    font-size: clamp(.45rem, 1.8vw, .66rem);
+  }
+
+  .rg-intro-personagem {
+    bottom: 17%;
+    left: 8%;
+    width: clamp(46px, 12vw, 78px);
+  }
+}
