@@ -13,6 +13,7 @@ public sealed class PedidoServiceTests
     private readonly Mock<IPedidoRepository> _pedidos = new();
     private readonly Mock<IItemPedidoRepository> _itens = new();
     private readonly Mock<ISituacaoPedidoRepository> _situacoes = new();
+    private readonly Mock<IUsuarioRepository> _usuarios = new();
     private readonly Mock<IUsuarioAtualService> _usuario = new();
 
     private PedidoService CriarService()
@@ -21,6 +22,7 @@ public sealed class PedidoServiceTests
         _repositorios.SetupGet(r => r.Pedido).Returns(_pedidos.Object);
         _repositorios.SetupGet(r => r.ItemPedido).Returns(_itens.Object);
         _repositorios.SetupGet(r => r.SituacaoPedido).Returns(_situacoes.Object);
+        _repositorios.SetupGet(r => r.Usuario).Returns(_usuarios.Object);
         _usuario.SetupGet(r => r.IdUsuario).Returns(7);
         return new PedidoService(_repositorios.Object, _usuario.Object);
     }
@@ -32,6 +34,19 @@ public sealed class PedidoServiceTests
     {
         var erro = await Assert.ThrowsAsync<BusinessRuleException>(() => CriarService().CriarAsync([]));
         Assert.Equal(3, erro.Erro.Code);
+        _pedidos.Verify(r => r.InserirAsync(It.IsAny<Pedido>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Criar_SemUsuarioAutenticado_NaoGrava()
+    {
+        var service = CriarService();
+        _usuario.SetupGet(r => r.IdUsuario).Returns((int?)null);
+
+        var erro = await Assert.ThrowsAsync<BusinessRuleException>(() =>
+            service.CriarAsync([new ItemCompra(3, 1)]));
+
+        Assert.Equal(114, erro.Erro.Code);
         _pedidos.Verify(r => r.InserirAsync(It.IsAny<Pedido>()), Times.Never);
     }
 
@@ -144,6 +159,110 @@ public sealed class PedidoServiceTests
     }
 
     [Fact]
+    public async Task BuscarPorId_Inexistente_RetornaErroDeNegocio()
+    {
+        _pedidos.Setup(r => r.BuscarPorIdAsync(42)).ReturnsAsync((Pedido?)null);
+
+        var erro = await Assert.ThrowsAsync<BusinessRuleException>(() => CriarService().BuscarPorIdAsync(42));
+
+        Assert.Equal(109, erro.Erro.Code);
+    }
+
+    [Fact]
+    public async Task MeusPedidos_SemUsuarioAutenticado_NaoConsultaRepositorio()
+    {
+        var service = CriarService();
+        _usuario.SetupGet(r => r.IdUsuario).Returns((int?)null);
+
+        var erro = await Assert.ThrowsAsync<BusinessRuleException>(() => service.MeusAsync());
+
+        Assert.Equal(114, erro.Erro.Code);
+        _pedidos.Verify(r => r.ListarPorUsuarioAsync(It.IsAny<int>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task MeusPedidos_UsuarioAutenticado_RetornaPedidosDoUsuario()
+    {
+        ConfigurarDetalhesSemItens();
+        _pedidos.Setup(r => r.ListarPorUsuarioAsync(7)).ReturnsAsync([new Pedido { Id = 42, IdUsuario = 7, IdSituacao = 1 }]);
+
+        var detalhes = await CriarService().MeusAsync();
+
+        var pedido = Assert.Single(detalhes);
+        Assert.Equal(42, pedido.Pedido.Id);
+        Assert.Equal("Pendente", pedido.Situacao);
+        _pedidos.Verify(r => r.ListarPorUsuarioAsync(7), Times.Once);
+    }
+
+    [Fact]
+    public async Task ListarAdministracao_ComSituacaoInexistente_NaoListaPedidos()
+    {
+        _situacoes.Setup(r => r.BuscarPorIdAsync(99)).ReturnsAsync((SituacaoPedido?)null);
+
+        var erro = await Assert.ThrowsAsync<BusinessRuleException>(() => CriarService().ListarAdministracaoAsync(99));
+
+        Assert.Equal(112, erro.Erro.Code);
+        _pedidos.Verify(r => r.ListarTodosAsync(It.IsAny<int?>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task AlterarSituacao_PedidoInexistente_NaoAtualiza()
+    {
+        _pedidos.Setup(r => r.BuscarPorIdAsync(42)).ReturnsAsync((Pedido?)null);
+
+        var erro = await Assert.ThrowsAsync<BusinessRuleException>(() => CriarService().AlterarSituacaoAsync(42, 2));
+
+        Assert.Equal(109, erro.Erro.Code);
+        _pedidos.Verify(r => r.AtualizarSituacaoAsync(It.IsAny<int>(), It.IsAny<int>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task AlterarSituacao_SituacaoInexistente_NaoAtualiza()
+    {
+        _pedidos.Setup(r => r.BuscarPorIdAsync(42)).ReturnsAsync(new Pedido { Id = 42, IdSituacao = 1 });
+        _situacoes.Setup(r => r.BuscarPorIdAsync(99)).ReturnsAsync((SituacaoPedido?)null);
+
+        var erro = await Assert.ThrowsAsync<BusinessRuleException>(() => CriarService().AlterarSituacaoAsync(42, 99));
+
+        Assert.Equal(112, erro.Erro.Code);
+        _pedidos.Verify(r => r.AtualizarSituacaoAsync(It.IsAny<int>(), It.IsAny<int>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task AlterarSituacao_Valida_AtualizaPedido()
+    {
+        _pedidos.Setup(r => r.BuscarPorIdAsync(42)).ReturnsAsync(new Pedido { Id = 42, IdSituacao = 1 });
+        _situacoes.Setup(r => r.BuscarPorIdAsync(2)).ReturnsAsync(new SituacaoPedido { Id = 2, Descricao = "Confirmado" });
+
+        await CriarService().AlterarSituacaoAsync(42, 2);
+
+        _pedidos.Verify(r => r.AtualizarSituacaoAsync(42, 2), Times.Once);
+    }
+
+    [Fact]
+    public async Task AlterarSituacao_PedidoCancelado_NaoPermiteNovaSituacao()
+    {
+        _pedidos.Setup(r => r.BuscarPorIdAsync(42)).ReturnsAsync(new Pedido { Id = 42, IdSituacao = 4 });
+        _situacoes.Setup(r => r.BuscarPorIdAsync(2)).ReturnsAsync(new SituacaoPedido { Id = 2, Descricao = "Confirmado" });
+
+        var erro = await Assert.ThrowsAsync<BusinessRuleException>(() => CriarService().AlterarSituacaoAsync(42, 2));
+
+        Assert.Equal(116, erro.Erro.Code);
+        _pedidos.Verify(r => r.AtualizarSituacaoAsync(It.IsAny<int>(), It.IsAny<int>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ListarSituacoes_UsaRepositorio()
+    {
+        _situacoes.Setup(r => r.ListarAsync()).ReturnsAsync([new SituacaoPedido { Id = 1, Descricao = "Pendente" }]);
+
+        var situacoes = await CriarService().ListarSituacoesAsync();
+
+        Assert.Single(situacoes);
+        _situacoes.Verify(r => r.ListarAsync(), Times.Once);
+    }
+
+    [Fact]
     public async Task ClienteCancelaPedidoPendente_RecolocaItensNoEstoque()
     {
         _pedidos.Setup(r => r.BuscarPorIdAsync(42)).ReturnsAsync(new Pedido { Id = 42, IdUsuario = 7, IdSituacao = 1 });
@@ -185,6 +304,16 @@ public sealed class PedidoServiceTests
         _pedidos.Verify(r => r.CancelarSeNaoCanceladoAsync(42), Times.Once);
         _jogos.Verify(r => r.ReporEstoqueAsync(3, 2), Times.Once);
         _pedidos.Verify(r => r.AtualizarSituacaoAsync(It.IsAny<int>(), It.IsAny<int>()), Times.Never);
+    }
+
+    private void ConfigurarDetalhesSemItens()
+    {
+        _itens.Setup(r => r.ListarPorPedidosAsync(It.IsAny<IReadOnlyCollection<int>>()))
+            .ReturnsAsync([]);
+        _situacoes.Setup(r => r.ListarAsync())
+            .ReturnsAsync([new SituacaoPedido { Id = 1, Descricao = "Pendente" }]);
+        _usuarios.Setup(r => r.BuscarPorIdAsync(It.IsAny<int>()))
+            .ReturnsAsync(new Usuario { Id = 7, Nome = "Mell", Email = "mell@retrogames.local" });
     }
 
     private sealed class ObservadorTransacao : IEnlistmentNotification
