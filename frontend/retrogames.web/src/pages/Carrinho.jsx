@@ -133,10 +133,11 @@ export function Carrinho() {
     {carregando ? <p className="rg-carrinho-estado">Carregando preços e estoque...</p> : itens.length === 0 ? <div className="rg-compras-vazio rg-carrinho-vazio">
       <div className="rg-carrinho-vazio-icone" aria-hidden="true"><IconeCarrinhoResumo /></div>
       <div className="rg-carrinho-vazio-conteudo">
-        <span className="rg-carrinho-vazio-etiqueta">SELEÇÃO VAZIA</span>
-        <h2>Seu carrinho está esperando por você</h2>
-        <p>Explore o catálogo e adicione seus próximos clássicos à coleção.</p>
-        <Link className="rg-btn-primary" to="/">Explorar catálogo<span className="rg-carrinho-vazio-seta" aria-hidden="true">→</span></Link>
+        <h2>Seu carrinho está vazio</h2>
+        <p>Encontre seu próximo clássico no catálogo e ele aparecerá aqui.</p>
+        <Link className="rg-btn-primary" to="/">Explorar catálogo
+          <svg className="rg-carrinho-vazio-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" /></svg>
+        </Link>
       </div>
     </div> : <div className="rg-carrinho-grade">
       <div className="rg-carrinho-lista">

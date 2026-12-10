@@ -324,9 +324,9 @@ export function Layout({ aoAbrirIntro }) {
             </div>
             <div className="col-6 col-lg-3">
               <h2 className="rg-footer-titulo">Suporte</h2>
-              <a href="mailto:suporte@retrogames.local?subject=FAQ">FAQ</a>
-              <a href="mailto:suporte@retrogames.local?subject=Privacidade">Política de Privacidade</a>
-              <a href="mailto:suporte@retrogames.local?subject=Termos de Uso">Termos de Uso</a>
+              <Link to="/contato">FAQ</Link>
+              <Link to="/contato">Política de Privacidade</Link>
+              <Link to="/contato">Termos de Uso</Link>
               <Link to="/contato">Fale Conosco</Link>
             </div>
             <div className="col-12 col-lg-3">
