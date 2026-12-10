@@ -112,3 +112,26 @@ Critérios de aceite:
 - As mensagens de erro orientam a pessoa usuária sem expor detalhes internos.
 
 Tela: Gestão de gêneros. API: `/api/Genero`.
+
+## Funcionalidade complementar — Mensagens de contato
+
+Esta funcionalidade administrativa complementa o escopo C01–C08 e não altera a identificação dos requisitos do desafio.
+
+**Como cliente autenticado, quero enviar uma mensagem à loja, para esclarecer dúvidas ou solicitar informações.**
+
+Critérios de aceite:
+
+- O formulário de contato aceita assunto e mensagem; o envio associa a mensagem ao usuário autenticado.
+- A mensagem deve ter conteúdo e no máximo 2.000 caracteres.
+- Clientes sem sessão não enviam mensagens; a tentativa retorna código `114` / HTTP `401`.
+
+**Como administrador, quero consultar e organizar as mensagens recebidas, para acompanhar as solicitações dos clientes.**
+
+Critérios de aceite:
+
+- A consulta apresenta nome, e-mail, conteúdo, data e status de resposta.
+- É possível filtrar por status, buscar mensagens e marcar cada uma como respondida ou não respondida.
+- É possível excluir mensagens; uma mensagem inexistente retorna código `117` / HTTP `404`.
+- As operações administrativas são restritas ao perfil Administrador.
+
+Telas: formulários de contato na página inicial e na página Contato; **Mensagens de clientes** no painel administrativo. APIs: `POST /api/MensagemContato`, `GET /api/MensagemContato`, `PUT /api/MensagemContato/{id}/status` e `DELETE /api/MensagemContato/{id}`.

@@ -22,7 +22,7 @@ erDiagram
 | --- | --- | --- | --- |
 | `tb_perfil` | `co_perfil` | — | Perfis Administrador e Cliente. |
 | `tb_usuario` | `co_seq_usuario` | `co_perfil → tb_perfil` | Conta, e-mail único, hash da senha e situação do usuário. |
-| `tb_mensagem_contato` | `co_seq_mensagem_contato` | `co_usuario → tb_usuario` | Mensagens enviadas por usuário autenticado. |
+| `tb_mensagem_contato` | `co_seq_mensagem_contato` | `co_usuario → tb_usuario` | Conteúdo (`ds_mensagem`), data de envio (`dt_envio`), usuário autor (`co_usuario`) e status de resposta (`st_respondida`). |
 | `tb_plataforma` | `co_seq_plataforma` | — | Console/plataforma do catálogo; nome único. |
 | `tb_condicao_jogo` | `co_condicao_jogo` | — | Condição de conservação do jogo. |
 | `tb_genero` | `co_seq_genero` | — | Gênero do catálogo; nome único. |
@@ -50,3 +50,4 @@ As chaves primárias, estrangeiras, obrigatoriedade e unicidade ficam no banco. 
 | `011_criar_tabelas_pedido.sql` | Situações, pedido e item de pedido. |
 | `012_adicionar_frete_ao_pedido.sql` | Coluna persistida `vl_frete`. |
 | `013_corrigir_frete_pedidos_anteriores.sql` | Ajuste único de pedidos legados abaixo do limite de frete grátis. |
+| `014_adicionar_status_mensagem_contato.sql` | Adiciona `st_respondida`, com valor inicial `0` (não respondida), às mensagens existentes e futuras. |

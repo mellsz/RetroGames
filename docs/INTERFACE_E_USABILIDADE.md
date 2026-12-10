@@ -37,3 +37,10 @@ Checklist de validação manual:
 - O contraste foi priorizado entre texto, fundo escuro e ações principais.
 - A Intro Screen respeita preferência de redução de movimento para que efeitos de arcade não prejudiquem a navegação.
 - A avaliação final deve incluir teste de teclado em login, formulários, carrinho e tela de introdução.
+
+## Mensagens de clientes no painel administrativo
+
+- O formulário de contato da página inicial e da página Contato envia mensagens de usuários autenticados, associadas à conta e com o assunto incluído no conteúdo.
+- A tela **Mensagens de clientes** apresenta nome, e-mail, data, assunto, conteúdo e status de cada mensagem.
+- Filtros separam todas, não respondidas e respondidas; a busca considera cliente, e-mail e conteúdo.
+- O administrador pode marcar a mensagem como respondida ou não respondida e excluí-la. A tela apresenta estados de carregamento, lista vazia, erro e confirmação da ação.

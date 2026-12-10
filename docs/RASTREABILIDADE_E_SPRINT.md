@@ -15,6 +15,16 @@ Esta matriz conecta cada requisito do desafio à implementação entregue. Os ca
 | C07 — Gestão de pedidos | listagem, situações e alteração em `PedidoService` / `SituacaoPedidoController` | Gestão de pedidos e detalhe administrativo | testes de situação e cancelamento | `f2b12d7`, `0ebe08a`, `aa0baf9` | Concluído |
 | C08 — Gêneros | `GeneroService`, `GeneroController`, `tb_genero`, `tb_jogo_genero` | Gestão de gêneros | testes de duplicidade e dependência | `f2b12d7`, `3820d99`, `378d4a0` | Concluído |
 
+### Funcionalidade complementar — Mensagens de contato
+
+Este fluxo foi acrescentado ao produto e é rastreado à parte da matriz acadêmica C01–C08.
+
+| Parte do fluxo | Implementação | Evidência de teste documentada |
+| --- | --- | --- |
+| Envio autenticado | `MensagemContatoController`, `MensagemContatoService`, `tb_mensagem_contato`; formulários em `Inicio` e `Contato` | Testes de autenticação, normalização do conteúdo, vínculo ao usuário e data de envio em `MensagemContatoServiceTests`. |
+| Gestão administrativa | `GET /api/MensagemContato`, `PUT /api/MensagemContato/{id}/status`, `DELETE /api/MensagemContato/{id}`; tela `AdminMensagens` | Sem cenários unitários específicos para listagem, alteração do status ou exclusão na suíte atual. |
+| Persistência e status | `009_criar_tabela_mensagem_contato.sql` e `014_adicionar_status_mensagem_contato.sql` | Coluna `st_respondida`, iniciada em `0` para mensagens não respondidas. |
+
 ### Dependências documentadas
 
 - Modelo de tabelas e vínculos: [MER.md](MER.md).

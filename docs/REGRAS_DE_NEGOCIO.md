@@ -40,6 +40,9 @@ As regras abaixo pertencem à camada `backend/RetroGames.Services`. Controllers 
 | ID | Regra |
 | --- | --- |
 | RN19 | O envio de mensagem exige usuário autenticado e armazena a autoria para rastreabilidade. |
+| RN20 | A mensagem deve conter texto e respeitar o limite de 2.000 caracteres; o serviço remove espaços excedentes no início e no fim e registra a data em UTC. |
+| RN21 | Somente Administrador pode consultar mensagens e os dados do remetente; a listagem prioriza as mensagens mais recentes. |
+| RN22 | Somente Administrador pode alterar o status de resposta ou excluir uma mensagem; uma mensagem inexistente retorna código `117` / HTTP `404`. |
 
 ## Códigos de domínio relevantes
 
@@ -58,3 +61,4 @@ As regras abaixo pertencem à camada `backend/RetroGames.Services`. Controllers 
 | 114 | `401 Unauthorized` | Usuário não autenticado na regra de domínio. |
 | 115 | `400 Bad Request` | Imagem de jogo inválida. |
 | 116 | `409 Conflict` | Alteração ou cancelamento de pedido não permitido. |
+| 117 | `404 Not Found` | Mensagem de contato inexistente. |

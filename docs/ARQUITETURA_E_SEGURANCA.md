@@ -32,6 +32,7 @@ MySQL (scripts versionados em backend/database)
 | Senhas | Senhas não são persistidas em texto puro; o cadastro/autenticação trabalha com hash. |
 | Sessão | A autenticação usa sessão por cookie; a API obtém o usuário autenticado antes de ações protegidas. |
 | Autorização | Controllers e Services distinguem Cliente e Administrador. A interface não é a única barreira de acesso. |
+| Mensagens de contato | O `MensagemContatoService` associa cada envio ao usuário da sessão; consulta, alteração do status e exclusão exigem a política de Administrador no Controller. |
 | Dados financeiros | O servidor busca preço e estoque atuais, calcula subtotal/frete/total e persiste valores históricos no pedido. |
 | Integridade de estoque | Pedido, itens e baixa de estoque usam transação; cancelamento autorizado repõe estoque. |
 | Validação | Serviços rejeitam carrinho inválido, quantidade fora do limite, duplicidade, falta de estoque e mudança de situação inválida. |

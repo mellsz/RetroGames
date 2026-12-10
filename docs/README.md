@@ -15,7 +15,7 @@ Esta pasta complementa o `README.md` com os artefatos pedidos no desafio do Mód
 
 ## Escopo documentado
 
-O projeto implementa a versão completa do desafio: cadastro de cliente, carrinho, finalização, Meus pedidos, detalhe do pedido, gestão administrativa de pedidos e manutenção de gêneros.
+O projeto implementa a versão completa do desafio: cadastro de cliente, carrinho, finalização, Meus pedidos, detalhe do pedido, gestão administrativa de pedidos e manutenção de gêneros. Como funcionalidade complementar, também inclui envio autenticado e gestão administrativa de mensagens de contato.
 
 ## Convenções
 

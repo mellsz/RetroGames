@@ -18,7 +18,7 @@ Essa abordagem permite validar a regra de negócio antes da integração com Con
 | Jogo e listagem | Cadastro/alteração, validações de plataforma e condição, preço, estoque, ativação e filtros. |
 | Gênero | Inclusão, alteração, duplicidade e exclusão bloqueada quando há jogos vinculados. |
 | Autenticação | Cadastro, e-mail duplicado, hash de senha, login e sessão. |
-| Contato | Envio autenticado e validações do serviço de mensagem. |
+| Contato | Envio autenticado, normalização do texto, vínculo ao usuário e registro da data de envio. |
 | Pedido | Carrinho vazio, quantidade, itens duplicados, usuário/perfil, indisponibilidade, estoque, criação, transação, frete, total, listagem, detalhe, autorização, alteração de situação e cancelamento. |
 
 ## Regras do módulo de compras verificadas
@@ -57,3 +57,5 @@ A suíte possui **58 testes** e foi executada com resultado verde após a implem
 ## Limites deliberados
 
 Estes são testes unitários: não substituem testes de Controller, banco, interface ou navegação. A responsabilidade aqui é provar cada regra de negócio com dependências controladas e repetíveis.
+
+Na funcionalidade de mensagens, a suíte atual cobre o envio pelo Service. A listagem administrativa, a alteração do status e a exclusão ainda não possuem cenários unitários específicos documentados nesta suíte.

@@ -22,7 +22,12 @@ Todas as respostas usam o envelope `{ responseCode, data, errorMessage }`. A pol
 | `GET /api/Genero` e `GET /api/Genero/{id}` | Público | Consulta gêneros. |
 | `POST`, `PUT`, `DELETE /api/Genero` | Administrador | Mantém gêneros. |
 | `GET /api/CondicaoJogo` | Público | Lista condições de conservação. |
-| `POST /api/MensagemContato` | Logado | Registra mensagem de contato. |
+| `POST /api/MensagemContato` | Logado | Registra mensagem de contato vinculada ao usuário autenticado. Recebe `{ "mensagem": "..." }` e responde `201`. |
+| `GET /api/MensagemContato` | Administrador | Lista mensagens da mais recente para a mais antiga, com nome, e-mail, conteúdo, data de envio e status de resposta. |
+| `PUT /api/MensagemContato/{id}/status` | Administrador | Altera o status de resposta. Recebe `{ "respondida": true }` ou `false`. |
+| `DELETE /api/MensagemContato/{id}` | Administrador | Exclui uma mensagem de contato. |
+
+O envio exige sessão e autoria do próprio usuário; a regra é validada pelo `MensagemContatoService`. Consulta, alteração de status e exclusão são protegidas pela política de Administrador. As respostas seguem o envelope padrão; `GET` retorna os dados em `data`.
 
 ## Módulo de compras
 
@@ -36,12 +41,13 @@ Todas as respostas usam o envelope `{ responseCode, data, errorMessage }`. A pol
 | C07 | `GET /api/SituacaoPedido` | Administrador | Lista situações disponíveis. |
 | C06 | `POST /api/Pedido/{id}/cancelar` | Cliente dono | Cancela pedido pendente e repõe estoque. |
 
-## Códigos de erro do módulo
+## Códigos de erro documentados
 
 | Código | HTTP | Significado |
 | --- | --- | --- |
 | 3 | 400 | Pedido vazio, item repetido ou quantidade fora de 1–10. |
 | 4 | 401 | Sem sessão ao acessar rota protegida. |
+| 114 | 401 | Usuário não autenticado ao tentar enviar uma mensagem. |
 | 107 | 409 | Nome de gênero repetido. |
 | 108 | 409 | Gênero ainda vinculado a jogos. |
 | 109 | 404 | Pedido não encontrado. |
@@ -50,3 +56,4 @@ Todas as respostas usam o envelope `{ responseCode, data, errorMessage }`. A pol
 | 112 | 404 | Situação de pedido não encontrada. |
 | 113 | 403 | Cliente tentou consultar pedido de outro usuário. |
 | 116 | 409 | Pedido não pode ser cancelado ou alterado após cancelamento. |
+| 117 | 404 | Mensagem de contato não encontrada ao alterar status ou excluir. |
