@@ -1,15 +1,42 @@
 <div align="center">
-  <h1>🕹️ RetroGames</h1>
-  <p><strong>A nostalgia dos clássicos. A praticidade de uma loja digital.</strong></p>
-  <p>Uma loja virtual dedicada à compra de jogos retrô usados, reunindo catálogo, administração e uma experiência de compra completa em um só lugar.</p>
+
+  <samp>● SYSTEM ONLINE &nbsp; / &nbsp; EST. 2026</samp>
+  <br><br>
+  <img src="https://readme-typing-svg.demolab.com?font=Space+Mono&weight=700&size=48&duration=3000&pause=1500&color=A78BFA&center=true&vCenter=true&repeat=false&width=600&height=80&lines=RETROGAMES_" alt="RetroGames" />
 
   <p>
-    <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10" />
-    <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
-    <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" alt="Vite 8" />
-    <img src="https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white" alt="MySQL 8" />
-    <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white" alt="Bootstrap 5" />
+    <samp>C L A S S I C &nbsp; G A M E S . &nbsp; N E W &nbsp; M E M O R I E S .</samp>
   </p>
+
+  <p>Uma experiência full-stack inspirada na era de ouro dos videogames.</p>
+  <p>
+    <img src="https://img.shields.io/badge/.NET-10-161B22?style=flat-square&logo=dotnet&logoColor=A78BFA" />
+    <img src="https://img.shields.io/badge/React-19-161B22?style=flat-square&logo=react&logoColor=A78BFA" />
+    <img src="https://img.shields.io/badge/Vite-8-161B22?style=flat-square&logo=vite&logoColor=A78BFA" />
+    <img src="https://img.shields.io/badge/MySQL-8-161B22?style=flat-square&logo=mysql&logoColor=A78BFA" />
+    <img src="https://img.shields.io/badge/Bootstrap-5-161B22?style=flat-square&logo=bootstrap&logoColor=A78BFA" />
+  </p>
+</div>
+
+---
+
+<div align="center">
+
+  <a href="https://retrogames.lesco.tech/">
+    <img src="https://img.shields.io/badge/PRESS_START-ACESSAR_PROJETO-8957E5?style=for-the-badge&logo=gamepad&logoColor=white&labelColor=161B22" height="35" />
+  </a>
+  <br><br>
+  <a href="https://retrogames.lesco.tech/">
+    <samp>retrogames.lesco.tech ↗</samp>
+  </a>
+  <br><br>
+  <img src="https://img.shields.io/badge/●_ONLINE-161B22?style=flat-square&logoColor=white" />
+  <img src="https://img.shields.io/badge/FULL--STACK-161B22?style=flat-square" />
+  <img src="https://img.shields.io/badge/ACADEMIC_PROJECT-161B22?style=flat-square" />
+  <br><br>
+
+  <sub>Desenvolvido para fins acadêmicos, sem finalidade comercial.</sub>
+
 </div>
 
 ---
