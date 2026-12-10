@@ -417,6 +417,10 @@
   background-color: rgba(22, 13, 53, 0.8);
 }
 
+.rg-navbar-mobile-tools {
+  display: contents;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rg-navbar-wrapper {
     transition: none;
@@ -5370,6 +5374,23 @@
     padding-inline: .75rem;
   }
 
+  .rg-navbar-inner > .navbar-collapse {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .rg-navbar-mobile-tools {
+    display: flex;
+    order: 2;
+    align-items: center;
+    gap: .3rem;
+    margin-left: auto;
+  }
+
+  .rg-navbar-inner > .navbar-brand {
+    order: 1;
+  }
+
   .rg-navbar-inner .navbar-brand {
     min-width: 0;
     margin-right: 0;
@@ -5719,8 +5740,8 @@
   }
 
   .rg-intro-personagem {
-    bottom: 17%;
-    left: 8%;
-    width: clamp(46px, 12vw, 78px);
+    bottom: 14.8%;
+    left: 11%;
+    width: clamp(56px, 14vw, 90px);
   }
 }

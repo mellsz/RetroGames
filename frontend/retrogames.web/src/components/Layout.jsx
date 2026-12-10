@@ -26,6 +26,10 @@ export function Layout({ aoAbrirIntro }) {
   const acoesRef = useRef(null)
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [localizacao.pathname])
+
+  useEffect(() => {
     let ultimaPosicao = window.scrollY
     let direcaoIntencional = 0
     let intencaoExpiraEm = 0
@@ -194,25 +198,10 @@ export function Layout({ aoAbrirIntro }) {
           <span>Frete grátis acima de R$ 200 · aproveite nossos cupons e ofertas</span>
         </div>}
         <nav className="navbar navbar-expand-lg rg-navbar" aria-label="Navegação principal">
-          <div className="container rg-navbar-inner">
+          <div className="container rg-navbar-inner" ref={acoesRef}>
             <Link to="/inicio" className="rg-brand navbar-brand" onClick={fecharMenus}>
               <img src={logoRetroGames} alt="RetroGames" className="rg-brand-logo" />
             </Link>
-
-            <button
-              className="navbar-toggler rg-navbar-toggler d-lg-none"
-              type="button"
-              aria-controls="menuPrincipal"
-              aria-expanded={menuMobileAberto}
-              aria-label="Alternar menu de navegação"
-              onClick={() => setMenuMobileAberto((aberto) => !aberto)}
-            >
-              <span className="rg-toggler-bars" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
-            </button>
 
             <div className={`collapse navbar-collapse ${menuMobileAberto ? 'show' : ''}`} id="menuPrincipal">
               <ul className="navbar-nav rg-nav-list mx-lg-auto mb-3 mb-lg-0">
@@ -238,7 +227,7 @@ export function Layout({ aoAbrirIntro }) {
                 </li>
               </ul>
 
-              <div className="rg-navbar-actions" ref={acoesRef}>
+              <div className="rg-navbar-actions">
                 <form className="rg-navbar-search" role="search" onSubmit={aoBuscarNaNavbar}>
                   <button type="submit" className="rg-navbar-search-btn" aria-label="Buscar jogos">
                     <IconeLupa />
@@ -254,7 +243,11 @@ export function Layout({ aoAbrirIntro }) {
                   />
                 </form>
 
-                <div className="rg-navbar-icons">
+              </div>
+            </div>
+
+            <div className="rg-navbar-mobile-tools">
+              <div className="rg-navbar-icons">
                   <div className="position-relative">
                     <button
                       type="button"
@@ -287,8 +280,21 @@ export function Layout({ aoAbrirIntro }) {
                   </div>
 
                   {!ehAdministrador && <div className="position-relative"><Link to="/carrinho" className="rg-icon-btn rg-cart-btn" aria-label={`Carrinho de compras (${totalItens} itens)`} onClick={fecharMenus}><IconeCarrinho /><span className="rg-cart-badge">{totalItens}</span></Link></div>}
-                </div>
               </div>
+              <button
+                className="navbar-toggler rg-navbar-toggler d-lg-none"
+                type="button"
+                aria-controls="menuPrincipal"
+                aria-expanded={menuMobileAberto}
+                aria-label="Alternar menu de navegação"
+                onClick={() => setMenuMobileAberto((aberto) => !aberto)}
+              >
+                <span className="rg-toggler-bars" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+              </button>
             </div>
           </div>
         </nav>
