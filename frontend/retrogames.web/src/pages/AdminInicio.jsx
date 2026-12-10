@@ -6,6 +6,7 @@ import iconeCamadas from '../assets/admin-icons/layers-outline.svg'
 import iconeCubo from '../assets/admin-icons/cube-outline.svg'
 import iconeEnergia from '../assets/admin-icons/power-outline.svg'
 import iconePincel from '../assets/admin-icons/pencil-outline.svg'
+import iconeVisualizar from '../assets/admin-icons/eye-outline.svg'
 import { jogoApi, plataformaApi } from '../api/servicos'
 import { EVENTO_ATIVIDADE_ADMINISTRATIVA, formatarTempoAtividade, listarAtividadesAdministrativas } from '../lib/atividadeAdministrativa'
 
@@ -107,6 +108,7 @@ export function AdminInicio() {
               <Link to="/admin/plataformas"><img src={iconeCamadas} alt="" aria-hidden="true" />Cadastrar plataforma</Link>
               <Link to="/admin/generos"><img src={iconeCubo} alt="" aria-hidden="true" />Gerenciar gêneros</Link>
               <Link to="/admin/pedidos"><img src={iconeEnergia} alt="" aria-hidden="true" />Gerenciar pedidos</Link>
+              <Link to="/admin/mensagens"><img src={iconeVisualizar} alt="" aria-hidden="true" />Mensagens de clientes</Link>
             </div>
           </div>
         </div>

@@ -13,4 +13,7 @@ public class MensagemContato
 
     /// <summary>Coluna co_usuario.</summary>
     public int IdUsuario { get; set; }
+
+    /// <summary>Coluna st_respondida.</summary>
+    public bool Respondida { get; set; }
 }

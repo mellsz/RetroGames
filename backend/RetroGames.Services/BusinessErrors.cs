@@ -49,4 +49,6 @@ public static class BusinessErrors
         (3, "Informe pelo menos um jogo, com quantidades de 1 a 10, sem repetições.", HttpStatusCode.BadRequest);
     public static readonly (int Code, string DefaultMessage, HttpStatusCode Status) PEDIDO_NAO_CANCELAVEL =
         (116, "Apenas pedidos pendentes podem ser cancelados.", HttpStatusCode.Conflict);
+    public static readonly (int Code, string DefaultMessage, HttpStatusCode Status) MENSAGEM_CONTATO_NAO_ENCONTRADA =
+        (117, "Mensagem de contato não encontrada.", HttpStatusCode.NotFound);
 }

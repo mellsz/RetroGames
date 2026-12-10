@@ -51,4 +51,7 @@ export const autenticacaoApi = {
 
 export const mensagemContatoApi = {
   enviar: async (dados) => extrairDados(await api.post('/MensagemContato', dados)),
+  listar: async () => extrairDados(await api.get('/MensagemContato')),
+  alterarStatus: async (id, respondida) => extrairDados(await api.put(`/MensagemContato/${id}/status`, { respondida })),
+  excluir: async (id) => extrairDados(await api.delete(`/MensagemContato/${id}`)),
 }

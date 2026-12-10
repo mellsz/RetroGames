@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RetroGames.Services;
 using RetroGames.WebApi.ApiModels;
+using RetroGames.WebApi.Configuration;
 
 namespace RetroGames.WebApi.Controllers;
 
@@ -25,5 +27,40 @@ public sealed class MensagemContatoController : ControllerBase
         {
             ResponseCode = ResponseCodes.SUCESSO,
         });
+    }
+
+    [HttpGet]
+    [Authorize(Policy = Politicas.Administrador)]
+    public async Task<ActionResult<RetroGamesResponseApiModel<List<MensagemContatoAdminResponseApiModel>>>> Listar()
+        => Ok(new RetroGamesResponseApiModel<List<MensagemContatoAdminResponseApiModel>>
+        {
+            ResponseCode = ResponseCodes.SUCESSO,
+            Data = (await _service.ListarAsync()).Select(mensagem => new MensagemContatoAdminResponseApiModel
+            {
+                Id = mensagem.Id,
+                Mensagem = mensagem.Mensagem,
+                DataEnvio = mensagem.DataEnvio,
+                Respondida = mensagem.Respondida,
+                NomeUsuario = mensagem.NomeUsuario,
+                EmailUsuario = mensagem.EmailUsuario,
+            }).ToList(),
+        });
+
+    [HttpPut("{id:int}/status")]
+    [Authorize(Policy = Politicas.Administrador)]
+    public async Task<ActionResult<RetroGamesResponseApiModel>> AlterarStatus(
+        int id,
+        [FromBody] AlterarStatusMensagemContatoRequestApiModel request)
+    {
+        await _service.AlterarStatusAsync(id, request.Respondida);
+        return Ok(new RetroGamesResponseApiModel { ResponseCode = ResponseCodes.SUCESSO });
+    }
+
+    [HttpDelete("{id:int}")]
+    [Authorize(Policy = Politicas.Administrador)]
+    public async Task<ActionResult<RetroGamesResponseApiModel>> Excluir(int id)
+    {
+        await _service.ExcluirAsync(id);
+        return Ok(new RetroGamesResponseApiModel { ResponseCode = ResponseCodes.SUCESSO });
     }
 }

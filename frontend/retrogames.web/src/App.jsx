@@ -10,6 +10,7 @@ import { AdminPlataformas } from './pages/AdminPlataformas'
 import { AdminGeneros } from './pages/AdminGeneros'
 import { AdminPedidos } from './pages/AdminPedidos'
 import { AdminPedidoDetalhe } from './pages/AdminPedidoDetalhe'
+import { AdminMensagens } from './pages/AdminMensagens'
 import { Carrinho, FinalizarPedido } from './pages/Carrinho'
 import { MeusPedidos } from './pages/MeusPedidos'
 import { Autenticacao } from './pages/Autenticacao'
@@ -79,6 +80,7 @@ function App() {
             <Route path="/admin/generos" element={<AdminGeneros />} />
             <Route path="/admin/pedidos" element={<AdminPedidos />} />
             <Route path="/admin/pedidos/:id" element={<AdminPedidoDetalhe />} />
+            <Route path="/admin/mensagens" element={<AdminMensagens />} />
           </Route>
           <Route path="*" element={<NaoEncontrada />} />
         </Route>
