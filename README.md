@@ -103,6 +103,7 @@ Os artefatos formais da entrega — modelo de dados, histórias C01–C08, endpo
         <li>Desativação lógica de jogos.</li>
         <li>Manutenção de gêneros.</li>
         <li>Consulta e gestão de pedidos.</li>
+        <li>Leitura, acompanhamento e exclusão de mensagens enviadas por clientes.</li>
       </ul>
     </td>
   </tr>
@@ -151,6 +152,12 @@ As ferramentas administrativas permitem manter o catálogo e acompanhar as opera
 - Consulta e acompanhamento dos pedidos realizados.
 - Filtro de pedidos por situação e atualização de seu status.
 - Visualização dos detalhes de um pedido, respeitando as permissões de cada perfil.
+- Consulta das mensagens enviadas por clientes, com nome, e-mail, conteúdo e data de envio.
+- Filtro de mensagens respondidas ou não respondidas, com busca por cliente ou conteúdo.
+- Atualização do status de resposta e exclusão de mensagens.
+- Envio de mensagens pelo formulário de contato por usuários autenticados.
+
+O fluxo de mensagens utiliza `POST /api/MensagemContato` para envio, `GET /api/MensagemContato` para consulta administrativa, `PUT /api/MensagemContato/{id}/status` para atualizar o status e `DELETE /api/MensagemContato/{id}` para excluir. As operações de consulta, alteração e exclusão exigem perfil de administrador.
 
 ---
 
@@ -162,7 +169,7 @@ Cada tipo de usuário possui permissões adequadas às suas necessidades dentro 
 |---|---|
 | **Visitante** | Navegar pelo catálogo, pesquisar, filtrar jogos, consultar detalhes, cadastrar-se e entrar na conta. |
 | **Cliente** | Todas as funções públicas, além de manter o carrinho, finalizar compras e consultar os próprios pedidos. |
-| **Administrador** | Gerenciar jogos, plataformas e gêneros, além de consultar pedidos, visualizar seus detalhes e atualizar suas situações. |
+| **Administrador** | Gerenciar jogos, plataformas e gêneros; consultar pedidos, visualizar seus detalhes e atualizar suas situações; acompanhar mensagens de clientes, atualizar o status de resposta e excluí-las. |
 
 ---
 
@@ -231,6 +238,7 @@ O banco de dados relacional organiza as informações do catálogo, dos usuário
 | `tb_pedido` | Informações gerais de cada compra. |
 | `tb_item_pedido` | Jogos, quantidades e preços registrados em cada pedido. |
 | `tb_situacao_pedido` | Situações possíveis de um pedido. |
+| `tb_mensagem_contato` | Mensagens enviadas por clientes, data de envio, usuário relacionado e status de resposta. |
 
 Os relacionamentos entre as tabelas são protegidos por chaves primárias, chaves estrangeiras, obrigatoriedade e restrições de unicidade. As regras de negócio são tratadas na camada Service.
 
