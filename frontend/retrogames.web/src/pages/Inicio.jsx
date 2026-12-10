@@ -9,6 +9,12 @@ import { useCarrinho } from '../contexts/CarrinhoContext'
 import { formatarPreco } from '../lib/formato'
 
 const TAMANHO_LOTE = 50
+const ASSUNTOS_CONTATO = [
+  'Dúvida sobre um jogo',
+  'Pedido e entrega',
+  'Disponibilidade de título',
+  'Outro assunto',
+]
 const TITULOS_DESTAQUE = [
   'Super Mario Bros.',
   'The Legend of Zelda',
@@ -369,6 +375,7 @@ export function Inicio() {
   const [rolando, setRolando] = useState(window.scrollY > 24)
   const [perguntasAbertas, setPerguntasAbertas] = useState({})
   const [mensagemContato, setMensagemContato] = useState('')
+  const [assuntoContato, setAssuntoContato] = useState('Dúvida sobre um jogo')
   const [enviandoMensagem, setEnviandoMensagem] = useState(false)
   const [erroMensagem, setErroMensagem] = useState('')
   const [sucessoMensagem, setSucessoMensagem] = useState('')
@@ -380,7 +387,7 @@ export function Inicio() {
     setSucessoMensagem('')
     setEnviandoMensagem(true)
     try {
-      await mensagemContatoApi.enviar({ mensagem: mensagemContato })
+      await mensagemContatoApi.enviar({ mensagem: `[${assuntoContato}] ${mensagemContato}` })
       setMensagemContato('')
       setSucessoMensagem('Mensagem recebida! Nossa equipe responderá pelo e-mail da sua conta.')
     } catch (error) {
@@ -389,6 +396,11 @@ export function Inicio() {
     } finally {
       setEnviandoMensagem(false)
     }
+  }
+
+  function selecionarAssuntoContato(evento, novoAssunto) {
+    setAssuntoContato(novoAssunto)
+    evento.currentTarget.closest('details')?.removeAttribute('open')
   }
 
   useEffect(() => {
@@ -699,14 +711,40 @@ export function Inicio() {
             </p>
             {estaAutenticado ? (
               <form onSubmit={enviarMensagemContato} noValidate>
-                <p className="rg-inicio-faq-remetente">Enviando como <strong>{usuario?.nome} · {usuario?.email}</strong></p>
+                <div className="rg-inicio-faq-formulario-campos">
+                  <label>
+                    <span>Nome</span>
+                    <input type="text" value={usuario?.nome ?? ''} readOnly />
+                  </label>
+                  <label>
+                    <span>E-mail</span>
+                    <input type="email" value={usuario?.email ?? ''} readOnly />
+                  </label>
+                </div>
+                <label>
+                  <span>Assunto</span>
+                  <details className="rg-seletor-personalizado rg-contato-assunto">
+                    <summary aria-label="Selecionar assunto">
+                      <span>{assuntoContato}</span>
+                      <span className="rg-seletor-seta" aria-hidden="true" />
+                    </summary>
+                    <div className="rg-seletor-opcoes" role="listbox" aria-label="Assuntos">
+                      {ASSUNTOS_CONTATO.map((opcao) => (
+                        <button key={opcao} type="button" role="option" aria-selected={assuntoContato === opcao} onClick={(evento) => selecionarAssuntoContato(evento, opcao)}>{opcao}</button>
+                      ))}
+                    </div>
+                  </details>
+                </label>
                 <label className="rg-inicio-faq-formulario-mensagem">
-                  <span>Sua mensagem</span>
-                  <textarea value={mensagemContato} onChange={(evento) => setMensagemContato(evento.target.value)} rows="4" placeholder="Escreva sua dúvida ou mensagem..." required />
+                  <span>Mensagem</span>
+                  <textarea value={mensagemContato} onChange={(evento) => setMensagemContato(evento.target.value)} rows="4" placeholder="Descreva sua dúvida ou solicitação..." required />
                 </label>
                 {erroMensagem && <p className="rg-form-alerta" role="alert">{erroMensagem}</p>}
                 {sucessoMensagem && <p className="rg-form-sucesso" role="status">{sucessoMensagem}</p>}
-                <button type="submit" className="rg-inicio-faq-enviar" disabled={enviandoMensagem}>{enviandoMensagem ? 'Enviando...' : 'Enviar mensagem'}</button>
+                <button type="submit" className="rg-contato-enviar" disabled={enviandoMensagem}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 4 18 8-18 8 3-8-3-8Z" /><path d="M6 12h15" /></svg>
+                  {enviandoMensagem ? 'Enviando...' : 'Enviar mensagem'}
+                </button>
               </form>
             ) : (
               <div className="rg-inicio-faq-login">

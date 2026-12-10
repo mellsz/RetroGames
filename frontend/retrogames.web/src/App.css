@@ -1457,6 +1457,52 @@
   resize: vertical;
 }
 
+.rg-inicio-faq-formulario form label {
+  color: var(--rg-text-primary);
+  font-size: 0.76rem;
+}
+
+.rg-inicio-faq-formulario form {
+  gap: 0.7rem;
+}
+
+.rg-inicio-faq-formulario form input,
+.rg-inicio-faq-formulario form textarea {
+  min-height: 2.35rem;
+  padding: 0.52rem 0.65rem;
+  border-radius: 7px;
+  font-size: 0.82rem;
+}
+
+.rg-inicio-faq-formulario form textarea {
+  min-height: 6rem;
+  padding: 0.65rem;
+}
+
+.rg-inicio-faq-formulario form input[readonly] {
+  color: var(--rg-text-secondary);
+}
+
+.rg-inicio-faq-formulario form .rg-contato-enviar {
+  width: 100%;
+  min-height: 2.65rem;
+  border-color: var(--rg-yellow);
+  border-radius: 8px;
+  background: var(--rg-yellow);
+  color: #100d17;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-transform: none;
+}
+
+.rg-inicio-faq-formulario form .rg-contato-enviar:hover,
+.rg-inicio-faq-formulario form .rg-contato-enviar:focus-visible {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.2);
+}
+
 .rg-inicio-faq-formulario input::placeholder,
 .rg-inicio-faq-formulario textarea::placeholder {
   color: var(--rg-text-muted);
