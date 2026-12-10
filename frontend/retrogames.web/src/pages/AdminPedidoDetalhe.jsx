@@ -10,6 +10,7 @@ import iconeCalendario from '../assets/admin-icons/calendar-clear-outline.svg'
 import iconeCubo from '../assets/admin-icons/cube-outline.svg'
 import iconeControle from '../assets/admin-icons/game-controller-outline.svg'
 import iconeEnergia from '../assets/admin-icons/power-outline.svg'
+import { useConfirmacao } from '../contexts/ConfirmacaoContext'
 
 const SITUACOES_PADRAO = [
   { id: 1, descricao: 'Pendente' },
@@ -84,6 +85,7 @@ function IconeResumo({ src }) {
 }
 
 export function AdminPedidoDetalhe() {
+  const confirmar = useConfirmacao()
   const { id } = useParams()
   const numeroVisual = id
   const seletorSituacaoRef = useRef(null)
@@ -152,7 +154,7 @@ export function AdminPedidoDetalhe() {
     const proximaSituacao = Number(situacaoSelecionada)
     if (!pedido || !proximaSituacao || proximaSituacao === Number(pedido.idSituacao)) return
     const descricao = situacoes.find((situacao) => situacao.id === proximaSituacao)?.descricao ?? 'selecionada'
-    if (!window.confirm(`Alterar o pedido #${pedido.id} para ${descricao.toLowerCase()}?`)) return
+    if (!await confirmar(`Alterar o pedido #${pedido.id} para ${descricao.toLowerCase()}?`, { titulo: 'Alterar situação do pedido', confirmarTexto: 'Salvar alteração' })) return
     setSalvando(true)
     setErro('')
     setSucesso('')

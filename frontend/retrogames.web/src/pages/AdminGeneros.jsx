@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useConfirmacao } from '../contexts/ConfirmacaoContext'
 import { obterErrosDosCampos, obterMensagemErro } from '../api/erros'
 import { registrarAtividadeAdministrativa } from '../lib/atividadeAdministrativa'
 import { generoApi } from '../api/servicos'
@@ -15,6 +16,7 @@ function ErroCampo({ erros, nome }) {
 }
 
 export function AdminGeneros() {
+  const confirmar = useConfirmacao()
   const [generos, setGeneros] = useState([])
   const [busca, setBusca] = useState('')
   const [pagina, setPagina] = useState(1)
@@ -104,7 +106,7 @@ export function AdminGeneros() {
   }
 
   async function excluir(genero) {
-    if (!window.confirm(`Excluir o gênero ${genero.nome}?`)) return
+    if (!await confirmar(`Excluir o gênero ${genero.nome}?`, { titulo: 'Excluir gênero', confirmarTexto: 'Excluir', destrutiva: true })) return
     setErro('')
     setSucesso('')
     try {

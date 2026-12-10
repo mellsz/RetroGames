@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { mensagemContatoApi } from '../api/servicos'
 import { IconeLupa } from '../components/IconesNavbar'
+import { useConfirmacao } from '../contexts/ConfirmacaoContext'
 import { obterMensagemErro } from '../api/erros'
 import iconeCasa from '../assets/admin-icons/home-outline.svg'
 import iconeEmail from '../assets/admin-icons/mail-outline.svg'
@@ -31,6 +32,7 @@ function separarAssunto(mensagem) {
 }
 
 export function AdminMensagens() {
+  const confirmar = useConfirmacao()
   const [mensagens, setMensagens] = useState([])
   const [filtro, setFiltro] = useState('todas')
   const [busca, setBusca] = useState('')
@@ -87,7 +89,7 @@ export function AdminMensagens() {
   }
 
   async function excluir(mensagem) {
-    if (!window.confirm(`Excluir a mensagem enviada por ${mensagem.nomeUsuario}?`)) return
+    if (!await confirmar(`Excluir a mensagem enviada por ${mensagem.nomeUsuario}?`, { titulo: 'Excluir mensagem', confirmarTexto: 'Excluir mensagem', destrutiva: true })) return
     setAcaoEmCurso(mensagem.id)
     setErro('')
     setSucesso('')

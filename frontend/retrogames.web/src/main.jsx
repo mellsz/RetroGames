@@ -7,12 +7,13 @@ import './index.css'
 import App from './App.jsx'
 import { AutenticacaoProvider } from './contexts/AutenticacaoContext.jsx'
 import { CarrinhoProvider } from './contexts/CarrinhoContext.jsx'
+import { ConfirmacaoProvider } from './contexts/ConfirmacaoContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AutenticacaoProvider>
-        <CarrinhoProvider><App /></CarrinhoProvider>
+        <CarrinhoProvider><ConfirmacaoProvider><App /></ConfirmacaoProvider></CarrinhoProvider>
       </AutenticacaoProvider>
     </BrowserRouter>
   </StrictMode>,

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { pedidoApi } from '../api/servicos'
 import { obterMensagemErro } from '../api/erros'
 import { formatarPreco } from '../lib/formato'
+import { useConfirmacao } from '../contexts/ConfirmacaoContext'
 
 const capasJogos = import.meta.glob('../assets/jogos/*', {
   eager: true,
@@ -71,6 +72,7 @@ function situacaoVisual(pedido) {
 }
 
 export function MeusPedidos() {
+  const confirmar = useConfirmacao()
   const [pedidos, setPedidos] = useState([])
   const [filtro, setFiltro] = useState('todos')
   const [ordem, setOrdem] = useState('recentes')
@@ -91,7 +93,7 @@ export function MeusPedidos() {
   useEffect(() => { carregar() }, [])
 
   async function cancelar(pedido) {
-    if (!window.confirm(`Cancelar o pedido #${pedido.id}? As unidades voltarão ao estoque.`)) return
+    if (!await confirmar(`Cancelar o pedido #${pedido.id}? As unidades voltarão ao estoque.`, { titulo: 'Cancelar pedido', confirmarTexto: 'Cancelar pedido', destrutiva: true })) return
     setCancelando(pedido.id); setErro(''); setSucesso('')
     try { await pedidoApi.cancelar(pedido.id); setSucesso(`Pedido #${pedido.id} cancelado. O estoque foi atualizado.`); await carregar() }
     catch (error) { setErro(obterMensagemErro(error)) }

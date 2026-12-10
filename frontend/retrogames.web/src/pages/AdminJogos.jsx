@@ -4,6 +4,7 @@ import { obterErrosDosCampos, obterMensagemErro } from '../api/erros'
 import { condicaoJogoApi, generoApi, jogoApi, plataformaApi } from '../api/servicos'
 import { formatarPreco } from '../lib/formato'
 import { registrarAtividadeAdministrativa } from '../lib/atividadeAdministrativa'
+import { useConfirmacao } from '../contexts/ConfirmacaoContext'
 import iconeAdicionar from '../assets/admin-icons/add-outline.svg'
 import iconeCasa from '../assets/admin-icons/home-outline.svg'
 import iconePincel from '../assets/admin-icons/pencil-outline.svg'
@@ -111,6 +112,7 @@ function SeletorCampoFormulario({ id, label, value, options, onChange, erroCampo
 }
 
 export function AdminJogos() {
+  const confirmar = useConfirmacao()
   const TAMANHO_PAGINA = 5
   const [resultado, setResultado] = useState({ itens: [] })
   const [busca, setBusca] = useState('')
@@ -189,7 +191,7 @@ export function AdminJogos() {
   }
 
   async function desativar(jogo) {
-    if (!window.confirm(`Desativar ${jogo.nome}? O jogo deixará de aparecer no catálogo.`)) return
+    if (!await confirmar(`Desativar ${jogo.nome}? O jogo deixará de aparecer no catálogo.`, { titulo: 'Desativar jogo', confirmarTexto: 'Desativar', destrutiva: true })) return
     try {
       await jogoApi.desativar(jogo.id)
       registrarAtividadeAdministrativa({ tipo: 'jogo', titulo: 'Jogo desativado', detalhe: jogo.nome })
@@ -200,7 +202,7 @@ export function AdminJogos() {
   }
 
   async function ativar(jogo) {
-    if (!window.confirm(`Ativar ${jogo.nome}? O jogo voltará a aparecer no catálogo.`)) return
+    if (!await confirmar(`Ativar ${jogo.nome}? O jogo voltará a aparecer no catálogo.`, { titulo: 'Ativar jogo', confirmarTexto: 'Ativar' })) return
     try {
       await jogoApi.ativar(jogo.id)
       registrarAtividadeAdministrativa({ tipo: 'jogo', titulo: 'Jogo ativado', detalhe: jogo.nome })

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useConfirmacao } from '../contexts/ConfirmacaoContext'
 import { obterErrosDosCampos, obterMensagemErro } from '../api/erros'
 import { registrarAtividadeAdministrativa } from '../lib/atividadeAdministrativa'
 import { jogoApi, plataformaApi } from '../api/servicos'
@@ -16,6 +17,7 @@ function ErroCampo({ erros, nome }) {
 }
 
 export function AdminPlataformas() {
+  const confirmar = useConfirmacao()
   const [plataformas, setPlataformas] = useState([])
   const [jogos, setJogos] = useState([])
   const [busca, setBusca] = useState('')
@@ -125,7 +127,7 @@ export function AdminPlataformas() {
   }
 
   async function excluir(plataforma) {
-    if (!window.confirm(`Excluir a plataforma ${plataforma.nome}?`)) return
+    if (!await confirmar(`Excluir a plataforma ${plataforma.nome}?`, { titulo: 'Excluir plataforma', confirmarTexto: 'Excluir', destrutiva: true })) return
     setErro('')
     setSucesso('')
     try {
