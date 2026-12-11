@@ -5652,6 +5652,11 @@
     max-width: calc(100vw - 1.5rem);
   }
 
+  .rg-navbar-mobile-tools .rg-nav-conta-card {
+    right: 0;
+    left: auto;
+  }
+
   .rg-autenticacao {
     width: 100%;
     min-height: calc(100svh - 4rem);
